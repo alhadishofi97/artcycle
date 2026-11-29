@@ -1,0 +1,2548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARTSYCLE — From Waste to Wonderful Art!</title>
+  <!-- Google Fonts: Fredoka & Nunito for playful, legible elementary school typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS for responsive utility layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'Comic Sans MS', 'cursive', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            emeraldPlay: '#10B981',
+            emeraldDark: '#047857',
+            mintSoft: '#D1FAE5',
+            sunYellow: '#FBBF24',
+            sunBright: '#FDE047',
+            craftOrange: '#F97316',
+            skyPop: '#38BDF8',
+            creamArt: '#FFFBEB',
+            creamCard: '#FFFFFF',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* =====================================================================
+       CUSTOM STYLING, ANIMATIONS & PRINT RULES FOR ARTSYCLE
+       ===================================================================== */
+    :root {
+      --bg-cream: #FFFBEB;
+      --ink-dark: #1E293B;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink-dark);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(251, 191, 36, 0.12) 0%, transparent 30%),
+        radial-gradient(circle at 80% 85%, rgba(56, 189, 248, 0.09) 0%, transparent 32%);
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Tactile chunky playful buttons */
+    .btn-playful {
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, filter 0.15s ease;
+    }
+    .btn-playful:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.02);
+      filter: brightness(1.03);
+    }
+    .btn-playful:active:not(:disabled) {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    /* Card float & elevation */
+    .card-art {
+      background: #FFFFFF;
+      border-radius: 1.75rem;
+      border: 2px solid #F1F5F9;
+      box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(16, 185, 129, 0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card-art:hover {
+      box-shadow: 0 18px 34px -10px rgba(16, 185, 129, 0.16), 0 6px 14px -4px rgba(249, 115, 22, 0.1);
+    }
+
+    /* Floating ambient art & eco elements */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(5deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(12px) rotate(-6deg); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+    .animate-float-rev { animation: floatReverse 6.2s ease-in-out infinite; }
+    .animate-spin-slow { animation: spinSlow 18s linear infinite; }
+    .animate-pop-in { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-shake { animation: shakeWrong 0.35s ease-in-out; }
+
+    /* Drag and drop helpers */
+    .draggable-item {
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+    .draggable-item:active {
+      cursor: grabbing;
+    }
+    .drop-zone-active {
+      transform: scale(1.03);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.35);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FEF3C7; }
+    ::-webkit-scrollbar-thumb { background: #10B981; border-radius: 9999px; }
+
+    /* Print mode styling for Certificate & Project Plan */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-box {
+        box-shadow: none !important;
+        border: 3px solid #10B981 !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-emerald-950">
+
+  <!-- =====================================================================
+       REUSABLE SVG ILLUSTRATIONS & MASCOT LIBRARY
+       ===================================================================== -->
+  <svg id="svg-defs" class="hidden" aria-hidden="true">
+    <!-- Mascot: Creative Kid Recycling & Crafting -->
+    <symbol id="mascot-artsy" viewBox="0 0 260 260">
+      <!-- Soft aura circle -->
+      <circle cx="130" cy="135" r="105" fill="#D1FAE5" opacity="0.7" />
+      <circle cx="130" cy="135" r="85" fill="#FEF3C7" opacity="0.65" />
+      <!-- Recycle badge floating top right -->
+      <g transform="translate(185, 24)">
+        <circle cx="24" cy="24" r="24" fill="#10B981" />
+        <path d="M24 10 L31 22 L26 22 L26 28 L22 28 L22 22 L17 22 Z" fill="#FFFFFF" />
+        <path d="M13 30 C13 35 18 38 24 38 C29 38 33 36 35 32" stroke="#FDE047" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- Paintbrush floating top left -->
+      <g transform="translate(24, 38) rotate(-25)">
+        <rect x="6" y="24" width="10" height="36" rx="4" fill="#F97316" />
+        <path d="M4 24 Q11 4 18 24 Z" fill="#FBBF24" />
+        <rect x="5" y="22" width="12" height="5" rx="2" fill="#94A3B8" />
+      </g>
+      <!-- Kid Body / Apron -->
+      <path d="M82 172 Q130 155 178 172 L188 236 L72 236 Z" fill="#38BDF8" />
+      <!-- Craft Apron -->
+      <path d="M98 176 L162 176 L168 236 L92 236 Z" fill="#FBBF24" />
+      <circle cx="130" cy="204" r="12" fill="#10B981" />
+      <path d="M126 204 L129 208 L135 200" stroke="#FFF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Left Arm holding cardboard / leaf craft -->
+      <path d="M84 182 L48 164 L56 150 L92 168 Z" fill="#FDBA74" />
+      <rect x="26" y="136" width="34" height="26" rx="5" transform="rotate(-12 43 149)" fill="#D97706" />
+      <path d="M35 144 Q44 136 50 146 Q42 152 35 144 Z" fill="#22C55E" />
+      <!-- Right Arm holding paintbrush -->
+      <path d="M176 182 L212 154 L203 142 L168 168 Z" fill="#FDBA74" />
+      <line x1="208" y1="148" x2="232" y2="124" stroke="#EA580C" stroke-width="5" stroke-linecap="round" />
+      <circle cx="236" cy="120" r="6" fill="#EC4899" />
+      <!-- Head -->
+      <circle cx="130" cy="112" r="42" fill="#FDBA74" />
+      <!-- Happy Hair -->
+      <path d="M88 106 C88 66 172 66 172 106 C164 88 148 82 130 82 C112 82 96 88 88 106 Z" fill="#451A03" />
+      <!-- Beret / Artist Cap -->
+      <ellipse cx="130" cy="74" rx="44" ry="15" transform="rotate(-8 130 74)" fill="#10B981" />
+      <path d="M128 58 L134 52" stroke="#047857" stroke-width="4" stroke-linecap="round" />
+      <!-- Eyes & Rosy Cheeks -->
+      <circle cx="114" cy="114" r="5" fill="#1E293B" />
+      <circle cx="146" cy="114" r="5" fill="#1E293B" />
+      <circle cx="116" cy="112" r="1.8" fill="#FFFFFF" />
+      <circle cx="148" cy="112" r="1.8" fill="#FFFFFF" />
+      <ellipse cx="103" cy="124" rx="7" ry="4" fill="#FB7185" opacity="0.5" />
+      <ellipse cx="157" cy="124" rx="7" ry="4" fill="#FB7185" opacity="0.5" />
+      <!-- Big Cheerful Smile -->
+      <path d="M116 128 Q130 142 144 128" stroke="#9A3412" stroke-width="3.5" fill="none" stroke-linecap="round" />
+    </symbol>
+
+    <!-- Waste Icons -->
+    <symbol id="icon-leaf" viewBox="0 0 80 80">
+      <path d="M16 62 C16 28 42 14 66 14 C66 40 52 64 16 62 Z" fill="#84CC16" />
+      <path d="M14 66 L54 26" stroke="#3F6212" stroke-width="3" stroke-linecap="round" />
+      <path d="M32 48 L32 35 M42 38 L52 38" stroke="#3F6212" stroke-width="2.2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="icon-twig" viewBox="0 0 80 80">
+      <path d="M14 64 L64 18" stroke="#92400E" stroke-width="6" stroke-linecap="round" />
+      <path d="M32 48 L24 30 M44 36 L60 40 M48 32 L46 18" stroke="#78350F" stroke-width="4" stroke-linecap="round" />
+    </symbol>
+    <symbol id="icon-banana" viewBox="0 0 80 80">
+      <path d="M20 56 C38 58 56 42 62 18 C54 18 48 22 46 28 C42 40 30 46 16 48 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="2" />
+      <path d="M62 18 L66 13" stroke="#713F12" stroke-width="4" stroke-linecap="round" />
+    </symbol>
+    <symbol id="icon-bottle" viewBox="0 0 80 80">
+      <rect x="33" y="10" width="14" height="8" rx="2" fill="#38BDF8" />
+      <path d="M33 18 L24 30 L24 68 L56 68 L56 30 L47 18 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5" />
+      <rect x="27" y="38" width="26" height="16" rx="3" fill="#7DD3FC" opacity="0.7" />
+    </symbol>
+    <symbol id="icon-cardboard" viewBox="0 0 80 80">
+      <path d="M14 28 L40 16 L66 28 L66 58 L40 70 L14 58 Z" fill="#F59E0B" />
+      <path d="M14 28 L40 40 L66 28" stroke="#B45309" stroke-width="2.5" fill="none" />
+      <path d="M40 40 L40 70" stroke="#B45309" stroke-width="2.5" fill="none" />
+    </symbol>
+    <symbol id="icon-paper" viewBox="0 0 80 80">
+      <rect x="18" y="14" width="44" height="52" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5" />
+      <line x1="26" y1="26" x2="54" y2="26" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />
+      <line x1="26" y1="36" x2="54" y2="36" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />
+      <line x1="26" y1="46" x2="44" y2="46" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />
+    </symbol>
+    <symbol id="icon-can" viewBox="0 0 80 80">
+      <ellipse cx="40" cy="20" rx="18" ry="6" fill="#CBD5E1" stroke="#64748B" stroke-width="2" />
+      <path d="M22 20 L22 60 A18 6 0 0 0 58 60 L58 20" fill="#E2E8F0" stroke="#64748B" stroke-width="2" />
+      <rect x="23" y="30" width="34" height="18" fill="#EF4444" opacity="0.85" />
+    </symbol>
+    <symbol id="icon-cap" viewBox="0 0 80 80">
+      <ellipse cx="40" cy="36" rx="22" ry="10" fill="#F97316" stroke="#C2410C" stroke-width="2" />
+      <path d="M18 36 L18 48 A22 10 0 0 0 62 48 L62 36" fill="#FB923C" stroke="#C2410C" stroke-width="2" />
+      <line x1="26" y1="44" x2="26" y2="54" stroke="#C2410C" stroke-width="2" />
+      <line x1="40" y1="46" x2="40" y2="56" stroke="#C2410C" stroke-width="2" />
+      <line x1="54" y1="44" x2="54" y2="54" stroke="#C2410C" stroke-width="2" />
+    </symbol>
+    <symbol id="icon-tissue" viewBox="0 0 80 80">
+      <path d="M22 52 C14 40 24 24 38 28 C46 16 64 24 58 40 C66 48 56 64 42 60 C32 66 20 60 22 52 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" />
+      <circle cx="36" cy="42" r="3" fill="#94A3B8" />
+      <circle cx="48" cy="36" r="2.5" fill="#94A3B8" />
+      <circle cx="44" cy="50" r="3" fill="#94A3B8" />
+    </symbol>
+  </svg>
+
+  <!-- =====================================================================
+       TOP NAVIGATION BAR (Shown when inside app views)
+       ===================================================================== -->
+  <header id="app-header" class="hidden no-print sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-emerald-100 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <button onclick="navigateTo('landing')" class="flex items-center gap-2.5 text-left btn-playful group">
+        <div class="w-10 h-10 rounded-2xl bg-emerald-500 flex items-center justify-center text-white font-display font-bold text-xl shadow-md shadow-emerald-200 group-hover:rotate-6 transition-transform">
+          ♻️
+        </div>
+        <div>
+          <span class="font-display font-bold text-xl tracking-wide text-emerald-700">ARTSYCLE</span>
+          <span class="hidden sm:inline-block ml-1.5 text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">ART + RECYCLE</span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="hidden md:flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full text-sm font-bold text-emerald-800">
+          <span>⭐ Poin:</span>
+          <span id="header-points" class="text-orange-600">0</span>
+        </div>
+        <button onclick="stopSpeech()" id="btn-stop-audio" class="hidden items-center gap-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs sm:text-sm px-3 py-2 rounded-full btn-playful">
+          <span>🔇</span> <span>Stop Suara</span>
+        </button>
+        <button onclick="navigateTo('dashboard')" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-sm btn-playful flex items-center gap-1.5">
+          <span>🏠</span> <span>Menu Utama</span>
+        </button>
+        <button onclick="navigateTo('closing')" class="bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full btn-playful">
+          <span>🌟 Penutup</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       TOAST / NOTIFICATION BANNER (Replaces native alert())
+       ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none no-print"></div>
+
+  <!-- =====================================================================
+       MAIN VIEW CONTAINER
+       ===================================================================== -->
+  <main id="main-container" class="flex-1 w-full">
+
+    <!-- ===================================================================
+         1. LANDING PAGE / HALAMAN PEMBUKA
+         =================================================================== -->
+    <section id="view-landing" class="relative min-h-screen flex flex-col justify-center items-center px-4 py-10 overflow-hidden">
+      <!-- Floating Decorative Art & Eco Elements -->
+      <div class="pointer-events-none absolute top-10 left-6 sm:left-16 text-4xl sm:text-5xl animate-float-slow opacity-85">🍃</div>
+      <div class="pointer-events-none absolute top-20 right-8 sm:right-20 text-3xl sm:text-5xl animate-spin-slow text-emerald-500 opacity-75">♻️</div>
+      <div class="pointer-events-none absolute bottom-16 left-10 sm:left-24 text-3xl sm:text-4xl animate-float-rev opacity-85">🎨</div>
+      <div class="pointer-events-none absolute bottom-20 right-8 sm:right-24 text-3xl sm:text-4xl animate-float-slow opacity-85">🧴</div>
+      <div class="pointer-events-none absolute top-1/2 left-4 text-2xl sm:text-3xl animate-float-rev hidden md:block opacity-75">✂️</div>
+      <div class="pointer-events-none absolute top-1/3 right-6 text-2xl sm:text-3xl animate-float-slow hidden md:block opacity-75">📦</div>
+
+      <div class="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center z-10 animate-pop-in">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+          <div class="inline-flex items-center gap-2 bg-white border-2 border-emerald-200 px-4 py-1.5 rounded-full shadow-sm">
+            <span class="text-xl">🎨</span>
+            <span class="font-display font-bold text-emerald-700 tracking-wider text-sm sm:text-base">ART + RECYCLE</span>
+            <span class="text-xs bg-amber-300 text-slate-900 font-extrabold px-2.5 py-0.5 rounded-full">SENI RUPA KELAS V SD</span>
+          </div>
+
+          <h1 class="font-display text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-none">
+            <span class="text-emerald-600 drop-shadow-sm">ART</span><span class="text-orange-500 drop-shadow-sm">SYCLE</span>
+          </h1>
+
+          <p class="font-display text-xl sm:text-2xl md:text-3xl font-bold text-sky-600">
+            “From Waste to Wonderful Art!”
+          </p>
+
+          <div class="bg-white/90 border-l-8 border-emerald-500 rounded-2xl p-4 shadow-sm max-w-xl mx-auto lg:mx-0">
+            <p class="font-extrabold text-slate-800 text-base sm:text-lg">
+              🌱 Pilah Sampah, Olah Kreativitas, Ciptakan Karya!
+            </p>
+            <p class="text-slate-600 text-sm mt-1">
+              Belajar mengenali jenis sampah, memilah dengan tepat, dan menyulap barang bekas yang bersih &amp; aman menjadi karya seni rupa penuh makna.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <button onclick="navigateTo('dashboard')" class="w-full sm:w-auto btn-playful bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display font-bold text-lg sm:text-xl px-8 py-4 rounded-2xl shadow-lg shadow-emerald-200 border-b-4 border-emerald-700 flex items-center justify-center gap-2.5">
+              <span>🚀</span>
+              <span>MULAI BERKREASI</span>
+            </button>
+
+            <button onclick="openAboutModal()" class="w-full sm:w-auto btn-playful bg-white hover:bg-amber-50 text-slate-800 font-display font-bold text-lg px-6 py-4 rounded-2xl shadow-md border-2 border-amber-300 border-b-4 flex items-center justify-center gap-2">
+              <span>💡</span>
+              <span>TENTANG ARTSYCLE</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Big Mascot Illustration Card -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-br from-emerald-100 via-amber-50 to-sky-100 p-4 shadow-xl border-4 border-white flex items-center justify-center">
+            <svg class="w-full h-full animate-float-slow">
+              <use href="#mascot-artsy"></use>
+            </svg>
+            <div class="absolute -bottom-3 bg-orange-500 text-white font-display font-bold text-sm px-4 py-1.5 rounded-full shadow-md border-2 border-white">
+              Halo, Seniman Cilik! 🖌️
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2. DASHBOARD / MENU UTAMA
+         =================================================================== -->
+    <section id="view-dashboard" class="hidden max-w-6xl mx-auto px-4 py-8 space-y-8 animate-pop-in">
+      <!-- Greeting & Student Profile Bar -->
+      <div class="card-art p-6 sm:p-8 bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white relative overflow-hidden">
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold">
+              <span>🌿</span> <span>Ruang Belajar Seni Rupa Kelas V SD</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold">
+              Halo, <span id="display-student-name" class="text-amber-300 underline decoration-wavy">Sahabat Kreasi</span>! 👋
+            </h2>
+            <p class="text-emerald-50 text-sm sm:text-base">
+              Siap mengubah barang bekas di sekitarmu menjadi karya seni yang keren dan bermanfaat? Yuk pilih petualanganmu!
+            </p>
+
+            <!-- Editable Student Name Input -->
+            <div class="pt-2 flex flex-col sm:flex-row gap-2.5 max-w-md">
+              <input
+                type="text"
+                id="input-student-name"
+                placeholder="Ketik namamu di sini..."
+                maxlength="30"
+                class="flex-1 px-4 py-2.5 rounded-xl text-slate-900 font-bold bg-white focus:outline-none focus:ring-4 focus:ring-amber-300 text-sm sm:text-base"
+              />
+              <button onclick="saveStudentName()" class="btn-playful bg-amber-400 hover:bg-amber-300 text-slate-900 font-display font-bold px-5 py-2.5 rounded-xl text-sm shadow">
+                Simpan Nama
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress & Quiz Score Summary -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div class="bg-white/15 backdrop-blur-md rounded-2xl p-4 border border-white/25">
+              <p class="text-xs font-bold uppercase tracking-wider text-emerald-100">Progres Belajar</p>
+              <p id="dash-progress-pct" class="font-display text-3xl sm:text-4xl font-bold text-amber-300 mt-1">0%</p>
+              <div class="w-full h-3 bg-emerald-950/30 rounded-full mt-2.5 overflow-hidden">
+                <div id="dash-progress-bar" class="h-full bg-amber-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p id="dash-progress-detail" class="text-[11px] text-emerald-100 mt-1.5">0 dari 7 modul dijelajahi</p>
+            </div>
+
+            <div class="bg-white/15 backdrop-blur-md rounded-2xl p-4 border border-white/25 flex flex-col justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-100">Skor Kuis Terbaik</p>
+                <p id="dash-quiz-score" class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">-</p>
+              </div>
+              <div class="mt-2 pt-2 border-t border-white/20 flex items-center justify-between text-xs font-bold">
+                <span>🏆 Total Poin:</span>
+                <span id="dash-total-points" class="text-amber-300 text-sm">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Safety Reminder Banner -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center gap-3 text-sm text-amber-950">
+        <span class="text-2xl">🛡️</span>
+        <p class="font-semibold">
+          <strong class="font-display text-amber-800">Aturan Aman Berkarya:</strong> Gunakan hanya bahan bekas yang <strong>bersih, kering, tidak berbau, tidak beracun, dan tidak tajam</strong>. Hindari pecahan kaca, baterai bekas, kaleng tajam, atau limbah berbahaya, dan mintalah bantuan guru/orang tua saat memakai gunting atau cutter!
+        </p>
+      </div>
+
+      <!-- 7 Menu Navigation Cards (A - G) -->
+      <div>
+        <h3 class="font-display text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+          <span>🗺️</span> <span>Pilih Menu Pembelajaran</span>
+        </h3>
+        <div id="dashboard-menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated dynamically via JS for clean state & completion badges -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. MATERI 1: LET'S KNOW WASTE!
+         =================================================================== -->
+    <section id="view-know-waste" class="hidden max-w-5xl mx-auto px-4 py-8 space-y-8 animate-pop-in">
+      <div class="card-art p-6 sm:p-8 border-t-8 border-emerald-500">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">Materi A • Pengenalan Sampah</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-800 mt-2">
+              Kenali Sampah di Sekitar Kita!
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="readWasteMaterial()" class="btn-playful bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-sm px-4 py-2.5 rounded-xl shadow flex items-center gap-1.5">
+              <span>🔊</span> <span>Dengarkan Materi</span>
+            </button>
+            <button onclick="scrollToExamples()" class="btn-playful bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-bold text-sm px-4 py-2.5 rounded-xl shadow flex items-center gap-1.5">
+              <span>👀</span> <span>Lihat Contoh</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pengertian Sampah -->
+        <div id="waste-reading-box" class="bg-creamArt rounded-2xl p-5 border border-amber-200 space-y-2">
+          <h3 class="font-display text-xl font-bold text-emerald-800 flex items-center gap-2">
+            <span>📖</span> <span>Apa Itu Sampah?</span>
+          </h3>
+          <p class="text-slate-700 leading-relaxed">
+            <strong>Sampah</strong> adalah sisa kegiatan manusia sehari-hari atau proses alam yang sudah tidak dipakai lagi bentuk aslinya. Namun, tidak semua sisa benda harus langsung dibuang begitu saja! Jika kita mengenal jenisnya dan memilih yang <strong>bersih serta aman</strong>, banyak barang bekas bisa diolah menjadi karya seni rupa yang indah dan berguna.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Jenis Sampah: Organik, Anorganik, Residu -->
+      <div id="waste-examples-section" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Organik -->
+        <div class="card-art p-6 border-t-8 border-lime-500 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-lime-100 text-lime-800 font-extrabold text-xs">SAMPAH ORGANIK</span>
+              <span class="text-2xl">🍃</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-800 mb-2">Berasal dari Makhluk Hidup</h3>
+            <p class="text-sm text-slate-600 mb-4">
+              Mudah terurai secara alami oleh mikroorganisme. Daun kering dan ranting yang bersih dan kering dapat dimanfaatkan untuk kolase atau kerajinan alam.
+            </p>
+            <div class="space-y-2 bg-lime-50/70 p-3.5 rounded-xl border border-lime-200">
+              <p class="text-xs font-extrabold text-lime-900 uppercase">Contoh Organik:</p>
+              <div class="grid grid-cols-2 gap-2 text-xs font-bold text-slate-700">
+                <div class="flex items-center gap-1.5 bg-white p-2 rounded-lg shadow-xs">
+                  <svg class="w-6 h-6 shrink-0"><use href="#icon-leaf"></use></svg> Daun kering
+                </div>
+                <div class="flex items-center gap-1.5 bg-white p-2 rounded-lg shadow-xs">
+                  <svg class="w-6 h-6 shrink-0"><use href="#icon-twig"></use></svg> Ranting
+                </div>
+                <div class="flex items-center gap-1.5 bg-white p-2 rounded-lg shadow-xs">
+                  <svg class="w-6 h-6 shrink-0"><use href="#icon-banana"></use></svg> Kulit buah
+                </div>
+                <div class="flex items-center gap-1.5 bg-white p-2 rounded-lg shadow-xs">
+                  <span>🥬</span> Sisa sayuran
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-lime-800 font-semibold mt-4">💡 Tips seni: Gunakan daun kering atau ranting yang sudah kering dan tidak lapuk.</p>
+        </div>
+
+        <!-- Anorganik -->
+        <div class="card-art p-6 border-t-8 border-sky-500 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-extrabold text-xs">SAMPAH ANORGANIK</span>
+              <span class="text-2xl">🧴</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-800 mb-2">Sulit Terurai Alami</h3>
+            <p class="text-sm text-slate-600 mb-4">
+              Berasal dari bahan non-hayati/buatan manusia. Sangat populer untuk karya seni daur ulang jika dicuci bersih dan aman, namun <strong>tidak otomatis semua bisa dipakai ulang</strong>.
+            </p>
+            <div class="space-y-2 bg-sky-50/70 p-3.5 rounded-xl border border-sky-200">
+              <p class="text-xs font-extrabold text-sky-900 uppercase">Contoh Anorganik:</p>
+              <div class="grid grid-cols-2 gap-2 text-xs font-bold text-slate-700">
+                <div class="flex items-center gap-1.5 bg-white p-2 rounded-lg shadow-xs">
+                  <svg class="w-6 h-6 shrink-0"><use href="#icon-bottle"></use></svg> Botol plastik bersih
+                </div>
+                <div class="flex items-center gap-1.5 bg-white p-2 rounded-lg shadow-xs">
+                  <svg class="w-6 h-6 shrink-0"><use href="#icon-cardboard"></use></svg> Kardus
+                </div>
+                <div class="flex items-center gap-1.5 bg-white p-2 rounded-lg shadow-xs">
+                  <svg class="w-6 h-6 shrink-0"><use href="#icon-paper"></use></svg> Kertas
+                </div>
+                <div class="flex items-center gap-1.5 bg-white p-2 rounded-lg shadow-xs">
+                  <svg class="w-6 h-6 shrink-0"><use href="#icon-can"></use></svg> Kaleng bersih
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 bg-white p-2 rounded-lg shadow-xs text-xs font-bold text-slate-700">
+                <svg class="w-6 h-6 shrink-0"><use href="#icon-cap"></use></svg> Tutup botol
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-sky-800 font-semibold mt-4">💡 Tips seni: Cuci bersih botol/kaleng dan hindari pinggiran tajam.</p>
+        </div>
+
+        <!-- Residu -->
+        <div class="card-art p-6 border-t-8 border-rose-500 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 font-extrabold text-xs">SAMPAH RESIDU</span>
+              <span class="text-2xl">🧻</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-800 mb-2">Sisa Sulit Didaur Ulang</h3>
+            <p class="text-sm text-slate-600 mb-4">
+              Sampah yang tidak dapat diproses secara organik maupun didaur ulang dengan mudah melalui fasilitas setempat, sehingga perlu dikurangi sejak awal.
+            </p>
+            <div class="space-y-2 bg-rose-50/70 p-3.5 rounded-xl border border-rose-200">
+              <p class="text-xs font-extrabold text-rose-900 uppercase">Contoh Residu:</p>
+              <div class="space-y-2 text-xs font-bold text-slate-700">
+                <div class="flex items-center gap-2 bg-white p-2.5 rounded-lg shadow-xs">
+                  <svg class="w-6 h-6 shrink-0"><use href="#icon-tissue"></use></svg> Tisu kotor / bekas pakai
+                </div>
+                <div class="flex items-center gap-2 bg-white p-2.5 rounded-lg shadow-xs">
+                  <span>🍬</span> Bungkus multilapis (sachet/kemasan berlapis) yang tidak bisa didaur ulang di fasilitas setempat
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-rose-800 font-semibold mt-4">⚠️ Peringatan: Jangan gunakan tisu kotor atau limbah berbahaya untuk karya seni!</p>
+        </div>
+      </div>
+
+      <!-- Dampak Sampah & Prinsip 3R -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card-art p-6">
+          <h3 class="font-display text-xl font-bold text-orange-600 mb-3 flex items-center gap-2">
+            <span>🌍</span> <span>Dampak Sampah Terhadap Lingkungan</span>
+          </h3>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2">
+              <span class="text-orange-500 font-bold">•</span>
+              <span>Sampah yang menumpuk dan dibuang sembarangan dapat menyumbat saluran air dan memicu banjir.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-orange-500 font-bold">•</span>
+              <span>Plastik dan sampah yang mencemari tanah serta sungai dapat membahayakan hewan dan tumbuhan.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-orange-500 font-bold">•</span>
+              <span>Bau tidak sedap dan kuman penyakit mudah muncul jika sampah tidak dikelola dengan baik.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card-art p-6 bg-emerald-50/60">
+          <h3 class="font-display text-xl font-bold text-emerald-700 mb-3 flex items-center gap-2">
+            <span>♻️</span> <span>Prinsip 3R (Reduce, Reuse, Recycle)</span>
+          </h3>
+          <div class="space-y-3 text-sm">
+            <div class="bg-white p-3 rounded-xl border border-emerald-200">
+              <span class="font-display font-bold text-emerald-700">1. REDUCE (Mengurangi):</span>
+              <p class="text-slate-600">Mengurangi penggunaan barang sekali pakai agar jumlah sampah makin sedikit.</p>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-emerald-200">
+              <span class="font-display font-bold text-sky-700">2. REUSE (Menggunakan Kembali):</span>
+              <p class="text-slate-600">Memakai ulang barang bekas yang masih layak tanpa mengubah bentuk bahannya, misalnya toples atau botol bersih.</p>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-emerald-200">
+              <span class="font-display font-bold text-orange-600">3. RECYCLE (Mendaur Ulang):</span>
+              <p class="text-slate-600">Mengolah barang bekas menjadi produk atau karya seni baru yang indah dan bernilai guna.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continue Button -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <button onclick="navigateTo('dashboard')" class="btn-playful bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3 rounded-xl">
+          ← Kembali ke Menu Utama
+        </button>
+        <button onclick="completeModuleAndGo('knowWaste', 'sortIt')" class="btn-playful bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display font-bold text-lg px-7 py-3.5 rounded-2xl shadow-lg border-b-4 border-emerald-700">
+          Lanjutkan Pembelajaran: Ayo Jadi Detektif Sampah! →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. MATERI 2: LET'S SORT IT! (DRAG AND DROP GAME)
+         =================================================================== -->
+    <section id="view-sort-it" class="hidden max-w-6xl mx-auto px-4 py-8 space-y-6 animate-pop-in">
+      <div class="card-art p-6 sm:p-8 border-t-8 border-orange-500">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-orange-100 text-orange-800">Materi B • Game Edukasi Interaktif</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-800 mt-1">
+              🕵️ Ayo Jadi Detektif Sampah!
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Seret (atau ketuk benda lalu ketuk kotak tujuan) setiap benda ke tempat pemilahan yang tepat! Ingat: tidak semua sampah anorganik otomatis bisa langsung dipakai ulang.
+            </p>
+          </div>
+          <button onclick="resetSortGame()" class="btn-playful bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-bold text-sm px-4 py-2.5 rounded-xl shadow flex items-center gap-1.5">
+            <span>🔄</span> <span>Ulang Permainan</span>
+          </button>
+        </div>
+
+        <!-- Score & Progress Strip -->
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4 bg-creamArt p-4 rounded-2xl border border-amber-200">
+          <div>
+            <p class="text-xs font-bold text-slate-500 uppercase">Progres Pemilahan</p>
+            <p id="sort-progress-text" class="font-display text-xl font-bold text-emerald-700">0 / 9 Benda</p>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full mt-1.5 overflow-hidden">
+              <div id="sort-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-500 uppercase">Poin Detektif</p>
+            <p id="sort-score-text" class="font-display text-2xl font-bold text-orange-600">0 Poin</p>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-500 uppercase">Status Benda Terpilih (Tap Mode)</p>
+            <p id="sort-selected-item" class="text-sm font-bold text-sky-700 mt-1">Belum ada benda dipilih</p>
+          </div>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="sort-feedback-box" class="mt-4 p-4 rounded-2xl bg-slate-100 border-2 border-slate-200 text-sm font-semibold text-slate-700 transition-all">
+          💡 Pilih salah satu benda di bawah, lalu arahkan ke tong <strong>Organik</strong>, <strong>Anorganik</strong>, atau <strong>Residu</strong>!
+        </div>
+      </div>
+
+      <!-- Items Tray -->
+      <div class="card-art p-6">
+        <h3 class="font-display text-lg font-bold text-slate-800 mb-3">📦 Benda yang Harus Dipilah:</h3>
+        <div id="sort-items-pool" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Three Bins -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div
+          id="bin-organik"
+          data-category="organik"
+          ondragover="handleDragOver(event)"
+          ondragleave="handleDragLeave(event)"
+          ondrop="handleDrop(event, 'organik')"
+          onclick="handleBinTap('organik')"
+          class="drop-bin card-art p-5 border-4 border-dashed border-lime-400 bg-lime-50/50 cursor-pointer min-h-[210px] flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-display text-xl font-bold text-lime-800">🌿 ORGANIK</span>
+              <span class="text-xs font-bold bg-lime-200 text-lime-900 px-2.5 py-1 rounded-full">+15 Poin</span>
+            </div>
+            <p class="text-xs text-lime-900/80 mt-1 font-semibold">
+              Sisa makhluk hidup / mudah terurai alami.
+            </p>
+            <div id="sorted-list-organik" class="mt-3 flex flex-wrap gap-1.5"></div>
+          </div>
+          <p class="text-[11px] text-lime-800 font-bold mt-3">Lepaskan atau ketuk di sini</p>
+        </div>
+
+        <div
+          id="bin-anorganik"
+          data-category="anorganik"
+          ondragover="handleDragOver(event)"
+          ondragleave="handleDragLeave(event)"
+          ondrop="handleDrop(event, 'anorganik')"
+          onclick="handleBinTap('anorganik')"
+          class="drop-bin card-art p-5 border-4 border-dashed border-sky-400 bg-sky-50/50 cursor-pointer min-h-[210px] flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-display text-xl font-bold text-sky-800">🧴 ANORGANIK</span>
+              <span class="text-xs font-bold bg-sky-200 text-sky-900 px-2.5 py-1 rounded-full">+15 Poin</span>
+            </div>
+            <p class="text-xs text-sky-900/80 mt-1 font-semibold">
+              Bahan non-hayati / sulit terurai; cek kebersihan &amp; kelayakan guna.
+            </p>
+            <div id="sorted-list-anorganik" class="mt-3 flex flex-wrap gap-1.5"></div>
+          </div>
+          <p class="text-[11px] text-sky-800 font-bold mt-3">Lepaskan atau ketuk di sini</p>
+        </div>
+
+        <div
+          id="bin-residu"
+          data-category="residu"
+          ondragover="handleDragOver(event)"
+          ondragleave="handleDragLeave(event)"
+          ondrop="handleDrop(event, 'residu')"
+          onclick="handleBinTap('residu')"
+          class="drop-bin card-art p-5 border-4 border-dashed border-rose-400 bg-rose-50/50 cursor-pointer min-h-[210px] flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-display text-xl font-bold text-rose-800">🧻 RESIDU</span>
+              <span class="text-xs font-bold bg-rose-200 text-rose-900 px-2.5 py-1 rounded-full">+15 Poin</span>
+            </div>
+            <p class="text-xs text-rose-900/80 mt-1 font-semibold">
+              Sulit didaur ulang / sisa tidak layak olah biasa.
+            </p>
+            <div id="sorted-list-residu" class="mt-3 flex flex-wrap gap-1.5"></div>
+          </div>
+          <p class="text-[11px] text-rose-800 font-bold mt-3">Lepaskan atau ketuk di sini</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <button onclick="navigateTo('dashboard')" class="btn-playful bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3 rounded-xl">
+          ← Kembali ke Menu Utama
+        </button>
+        <button onclick="completeModuleAndGo('sortIt', 'gallery')" class="btn-playful bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-6 py-3 rounded-xl shadow">
+          Lanjut ke Galeri Inspirasi Seni →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. MATERI 3: ART INSPIRATION GALLERY
+         =================================================================== -->
+    <section id="view-gallery" class="hidden max-w-6xl mx-auto px-4 py-8 space-y-6 animate-pop-in">
+      <div class="card-art p-6 sm:p-8 border-t-8 border-sky-500">
+        <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-sky-800">Materi C • Apresiasi &amp; Ide Karya</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-800 mt-1">
+          🖼️ Galeri Inspirasi Seni dari Barang Bekas
+        </h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Klik salah satu kartu karya di bawah untuk melihat bahan, teknik seni rupa, nilai estetika, dan manfaatnya!
+        </p>
+
+        <!-- Category Filter Tabs -->
+        <div id="gallery-tabs" class="flex flex-wrap gap-2.5 mt-5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Detail Modal / Card Drawer -->
+      <div id="gallery-detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="card-art max-w-xl w-full p-6 sm:p-8 relative animate-pop-in max-h-[90vh] overflow-y-auto">
+          <button onclick="closeGalleryModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-600 font-bold flex items-center justify-center">
+            ✕
+          </button>
+          <div id="gallery-modal-content"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <button onclick="navigateTo('dashboard')" class="btn-playful bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3 rounded-xl">
+          ← Kembali ke Menu Utama
+        </button>
+        <button onclick="completeModuleAndGo('gallery', 'createArt')" class="btn-playful bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-6 py-3 rounded-xl shadow">
+          Lanjut ke Proyek Seni: Let's Create Art! →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. MATERI 4: LET'S CREATE ART! (PROJECT BASED LEARNING)
+         =================================================================== -->
+    <section id="view-create-art" class="hidden max-w-5xl mx-auto px-4 py-8 space-y-8 animate-pop-in">
+      <div class="card-art p-6 sm:p-8 border-t-8 border-emerald-500 print-only-box">
+        <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 no-print">Materi D • Project Based Learning</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-800 mt-1">
+          🛠️ Saatnya Menjadi Seniman Cilik!
+        </h2>
+        <p class="font-display text-lg font-bold text-orange-600 mt-1">
+          Proyek: “MY RECYCLED ART PROJECT”
+        </p>
+
+        <!-- 8 Project Steps -->
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 no-print">
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <span class="font-display font-bold text-emerald-700 text-sm">1. Temukan Masalah</span>
+            <p class="text-xs text-slate-600 mt-1">Mengamati sampah di lingkungan sekitar.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <span class="font-display font-bold text-emerald-700 text-sm">2. Amati &amp; Pilah</span>
+            <p class="text-xs text-slate-600 mt-1">Memilah bahan bekas berdasarkan jenisnya.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <span class="font-display font-bold text-emerald-700 text-sm">3. Pilih Bahan Aman</span>
+            <p class="text-xs text-slate-600 mt-1">Pastikan bersih, kering, dan tidak berbahaya.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <span class="font-display font-bold text-emerald-700 text-sm">4. Buat Rancangan</span>
+            <p class="text-xs text-slate-600 mt-1">Menyiapkan sketsa atau ide bentuk karya.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+            <span class="font-display font-bold text-amber-800 text-sm">5. Siapkan Alat &amp; Bahan</span>
+            <p class="text-xs text-slate-600 mt-1">Kumpulkan bahan &amp; alat dengan pendampingan.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+            <span class="font-display font-bold text-amber-800 text-sm">6. Buat Karya Seni</span>
+            <p class="text-xs text-slate-600 mt-1">Terapkan teknik kolase, mozaik, atau konstruksi.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+            <span class="font-display font-bold text-amber-800 text-sm">7. Pamerkan Karya</span>
+            <p class="text-xs text-slate-600 mt-1">Tunjukkan hasil karya di kelas atau rumah.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+            <span class="font-display font-bold text-amber-800 text-sm">8. Ceritakan Makna</span>
+            <p class="text-xs text-slate-600 mt-1">Jelaskan proses dan pesan peduli lingkungan.</p>
+          </div>
+        </div>
+
+        <!-- Digital Project Planning Sheet Form -->
+        <form id="project-plan-form" onsubmit="saveProjectPlan(event)" class="mt-8 space-y-5">
+          <h3 class="font-display text-xl font-bold text-slate-800 border-b-2 border-emerald-100 pb-2">
+            📋 Lembar Perencanaan Karya Digital
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Nama Siswa</label>
+              <input type="text" id="proj-student-name" required class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-semibold" placeholder="Nama lengkapmu" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Nama Karya</label>
+              <input type="text" id="proj-art-name" required class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-semibold" placeholder="Contoh: Robot Penjaga Meja" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Jenis Karya Seni</label>
+              <select id="proj-art-type" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-semibold bg-white">
+                <option value="Kolase">Kolase</option>
+                <option value="Mozaik">Mozaik</option>
+                <option value="Konstruksi / Miniatur">Konstruksi / Miniatur</option>
+                <option value="Hiasan / Pot / Tempat Pensil">Hiasan / Pot / Tempat Pensil</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Teknik Pembuatan</label>
+              <input type="text" id="proj-technique" required class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-semibold" placeholder="Contoh: Menempel, merakit, mewarnai" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Bahan Bekas yang Digunakan (Bersih &amp; Aman)</label>
+              <textarea id="proj-materials" rows="2" required class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-semibold" placeholder="Contoh: Kardus bekas bersih, tutup botol plastik, daun kering"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Alat yang Digunakan</label>
+              <textarea id="proj-tools" rows="2" required class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-semibold" placeholder="Contoh: Gunting (didampingi guru/orang tua), lem kertas, kuas"></textarea>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Sketsa atau Rancangan Bentuk Karya</label>
+            <textarea id="proj-sketch-desc" rows="2" required class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-semibold" placeholder="Ceritakan gambaran bentuk karya yang akan kamu buat..."></textarea>
+          </div>
+
+          <!-- Interactive Sketchpad Canvas -->
+          <div class="no-print bg-creamArt p-4 rounded-2xl border-2 border-dashed border-amber-300">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold uppercase text-amber-900">✏️ Papan Sketsa Cepat (Opsional)</span>
+              <button type="button" onclick="clearSketchCanvas()" class="text-xs bg-white hover:bg-rose-50 text-rose-600 font-bold px-3 py-1 rounded-lg border border-rose-200">
+                Hapus Sketsa
+              </button>
+            </div>
+            <canvas id="sketch-canvas" height="190" class="w-full bg-white rounded-xl border border-slate-200 touch-none cursor-crosshair"></canvas>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Tujuan dan Manfaat Karya</label>
+              <textarea id="proj-purpose" rows="2" required class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-semibold" placeholder="Untuk apa karya ini dibuat dan siapa yang terbantu?"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Pesan Lingkungan yang Ingin Disampaikan</label>
+              <textarea id="proj-message" rows="2" required class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-semibold" placeholder="Contoh: Yuk pilah sampah dan kurangi sampah plastik!"></textarea>
+            </div>
+          </div>
+
+          <!-- Photo Upload with Preview -->
+          <div class="bg-sky-50/70 p-4 rounded-2xl border-2 border-sky-200">
+            <label class="block text-xs font-extrabold uppercase text-sky-900 mb-2">📸 Unggah Foto Karya (Preview Gambar)</label>
+            <input type="file" id="proj-photo-input" accept="image/*" onchange="handleProjectPhotoUpload(event)" class="block w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-sky-500 file:text-white hover:file:bg-sky-600 cursor-pointer no-print" />
+            <div id="proj-photo-preview-wrap" class="mt-3 hidden">
+              <img id="proj-photo-preview" src="" alt="Preview Karya Seni" class="max-h-64 rounded-2xl border-4 border-white shadow-md object-contain bg-white" />
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
+            <button type="submit" class="btn-playful bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-6 py-3 rounded-xl shadow-md">
+              💾 SIMPAN RANCANGAN
+            </button>
+            <button type="button" onclick="window.print()" class="btn-playful bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-bold px-6 py-3 rounded-xl shadow-md">
+              🖨️ CETAK HASIL
+            </button>
+          </div>
+        </form>
+
+        <!-- Saved Project Summary Box -->
+        <div id="saved-project-summary" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-sm text-slate-800"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 no-print">
+        <button onclick="navigateTo('dashboard')" class="btn-playful bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3 rounded-xl">
+          ← Kembali ke Menu Utama
+        </button>
+        <button onclick="completeModuleAndGo('createArt', 'quiz')" class="btn-playful bg-orange-500 hover:bg-orange-600 text-white font-display font-bold px-6 py-3 rounded-xl shadow">
+          Uji Kemampuan di ARTSYCLE Quiz →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. ARTSYCLE QUIZ (15 QUESTIONS + RESULTS + CERTIFICATE)
+         =================================================================== -->
+    <section id="view-quiz" class="hidden max-w-4xl mx-auto px-4 py-8 space-y-6 animate-pop-in">
+      <div class="card-art p-6 sm:p-8 border-t-8 border-purple-500 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-purple-100 text-purple-800">Evaluasi Interaktif • 15 Soal</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-800 mt-1">
+              🏆 Are You a Recycle Art Master?
+            </h2>
+          </div>
+          <span id="quiz-question-badge" class="font-display font-bold text-sm bg-amber-100 text-amber-900 px-4 py-2 rounded-full">
+            Soal 1 / 15
+          </span>
+        </div>
+
+        <!-- Quiz Progress Bar -->
+        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden mb-6 border border-slate-200">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 via-sky-500 to-purple-500 transition-all duration-300" style="width: 6.6%"></div>
+        </div>
+
+        <!-- Single Question Container -->
+        <div id="quiz-question-box" class="space-y-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-8 pt-4 border-t border-slate-100">
+          <button id="btn-prev-question" onclick="prevQuizQuestion()" class="btn-playful bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-2.5 rounded-xl disabled:opacity-40">
+            ← Sebelumnya
+          </button>
+          <button id="btn-next-question" onclick="nextQuizQuestion()" class="btn-playful bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-6 py-2.5 rounded-xl shadow">
+            Berikutnya →
+          </button>
+          <button id="btn-submit-quiz" onclick="finishQuiz()" class="hidden btn-playful bg-gradient-to-r from-orange-500 to-amber-500 text-white font-display font-bold px-7 py-3 rounded-xl shadow-lg">
+            ✅ Selesaikan Kuis &amp; Lihat Nilai
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Result & Certificate Section -->
+      <div id="quiz-result-section" class="hidden space-y-6">
+        <div class="card-art p-6 sm:p-8 text-center border-4 border-amber-300 bg-gradient-to-b from-amber-50/70 to-white no-print">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-emerald-700">Hasil Kuis ARTSYCLE</p>
+          <h3 id="quiz-rank-title" class="font-display text-3xl sm:text-5xl font-bold text-orange-600 mt-2">ART MASTER!</h3>
+          <p id="quiz-final-score" class="font-display text-5xl sm:text-6xl font-bold text-slate-900 mt-3">100</p>
+          <p id="quiz-stats-text" class="text-sm sm:text-base font-bold text-slate-600 mt-2">
+            Benar: 15 | Salah: 0 | Persentase: 100%
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-3 mt-6">
+            <button onclick="retryQuiz()" class="btn-playful bg-sky-500 hover:bg-sky-600 text-white font-display font-bold px-6 py-3 rounded-xl shadow">
+              🔄 Ulangi Kuis
+            </button>
+            <button id="btn-print-cert" onclick="window.print()" class="hidden btn-playful bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold px-6 py-3 rounded-xl shadow">
+              🎓 Cetak Sertifikat Digital
+            </button>
+          </div>
+        </div>
+
+        <!-- Digital Certificate (Shown if score >= 80) -->
+        <div id="quiz-certificate-box" class="hidden card-art p-8 sm:p-10 border-8 border-double border-emerald-500 bg-creamArt text-center space-y-3 print-only-box">
+          <div class="flex justify-center gap-2 text-3xl">🏅🌿🎨🌟</div>
+          <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-emerald-700">Sertifikat Penghargaan Digital</p>
+          <h4 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">ARTSYCLE — From Waste to Wonderful Art!</h4>
+          <p class="text-sm text-slate-600">Diberikan dengan bangga kepada:</p>
+          <p id="cert-student-name" class="font-display text-3xl font-bold text-orange-600 underline decoration-emerald-400">Sahabat Kreasi</p>
+          <p id="cert-achievement-desc" class="max-w-xl mx-auto text-sm sm:text-base text-slate-700 font-semibold">
+            Telah menyelesaikan Kuis Seni Rupa &amp; Daur Ulang dengan predikat hebat dan menunjukkan kepedulian terhadap kelestarian lingkungan.
+          </p>
+          <p id="cert-score-line" class="font-display font-bold text-lg text-emerald-800 pt-2">Nilai Akhir: 90 • Predikat: ART MASTER!</p>
+        </div>
+
+        <!-- Answer Key & Explanations -->
+        <div class="card-art p-6 sm:p-8 no-print">
+          <h4 class="font-display text-2xl font-bold text-slate-800 mb-4">📚 Pembahasan Setiap Soal</h4>
+          <div id="quiz-review-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 no-print">
+        <button onclick="navigateTo('dashboard')" class="btn-playful bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3 rounded-xl">
+          ← Kembali ke Menu Utama
+        </button>
+        <button onclick="navigateTo('mission')" class="btn-playful bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-6 py-3 rounded-xl shadow">
+          Lanjut ke Misi Rahasia Penyelamat Bumi →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         8. CREATIVE MISSION (MISI RAHASIA PENYELAMAT BUMI!)
+         =================================================================== -->
+    <section id="view-mission" class="hidden max-w-5xl mx-auto px-4 py-8 space-y-6 animate-pop-in">
+      <div class="card-art p-6 sm:p-8 border-t-8 border-teal-500">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-teal-100 text-teal-800">Materi F • Tantangan Lapangan</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-800 mt-1">
+              🕵️‍♂️ Misi Rahasia Penyelamat Bumi!
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Temukan <strong>3 benda bekas</strong> di sekitar rumah atau sekolahmu, cek keamanannya, lalu rancang ide karya seni terbaik!
+            </p>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl px-4 py-2.5 text-center">
+            <p class="text-[11px] font-extrabold uppercase text-emerald-700">Indikator Misi</p>
+            <p id="mission-status-badge" class="font-display text-lg font-bold text-orange-600">0 / 3 Benda Lengkap</p>
+          </div>
+        </div>
+
+        <!-- 3 Found Waste Items Cards -->
+        <div id="mission-items-container" class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Sketch & Reason Box -->
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">✏️ Sketsa Sederhana Ide Karya</label>
+            <textarea id="mission-sketch" rows="3" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-semibold" placeholder="Gambarkan dengan kata-kata bagaimana ketiga benda tersebut akan disusun menjadi karya seni..."></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">💬 Alasan Memilih Bahan Tersebut</label>
+            <textarea id="mission-reason" rows="3" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-semibold" placeholder="Mengapa bahan ini aman, mudah diolah, dan cocok untuk karyamu?"></textarea>
+          </div>
+        </div>
+
+        <!-- Mission Checklist -->
+        <div class="mt-6 bg-creamArt p-4 rounded-2xl border border-amber-200 space-y-2">
+          <p class="font-display font-bold text-slate-800 text-sm">✅ Checklist Penyelesaian Misi:</p>
+          <label class="flex items-center gap-2.5 text-sm font-semibold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="chk-mission-1" class="w-4 h-4 accent-emerald-600 rounded" onchange="updateMissionChecklist()" />
+            <span>Sudah menemukan 3 benda bekas dan memastikan kondisinya bersih serta aman.</span>
+          </label>
+          <label class="flex items-center gap-2.5 text-sm font-semibold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="chk-mission-2" class="w-4 h-4 accent-emerald-600 rounded" onchange="updateMissionChecklist()" />
+            <span>Sudah menuliskan jenis bahan, ide karya seni, sketsa, dan alasan pemilihan.</span>
+          </label>
+          <label class="flex items-center gap-2.5 text-sm font-semibold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="chk-mission-3" class="w-4 h-4 accent-emerald-600 rounded" onchange="updateMissionChecklist()" />
+            <span>Sudah mengecek keamanan alat potong bersama guru atau orang dewasa.</span>
+          </label>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button onclick="saveMissionData()" class="btn-playful bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-6 py-3 rounded-xl shadow-md">
+            🌟 Simpan Misi &amp; Klaim Poin (+30)
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <button onclick="navigateTo('dashboard')" class="btn-playful bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3 rounded-xl">
+          ← Kembali ke Menu Utama
+        </button>
+        <button onclick="completeModuleAndGo('mission', 'reflection')" class="btn-playful bg-sky-500 hover:bg-sky-600 text-white font-display font-bold px-6 py-3 rounded-xl shadow">
+          Lanjut ke Refleksi Diri →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         9. MY REFLECTION (APA YANG AKU PELAJARI HARI INI?)
+         =================================================================== -->
+    <section id="view-reflection" class="hidden max-w-4xl mx-auto px-4 py-8 space-y-6 animate-pop-in">
+      <div class="card-art p-6 sm:p-8 border-t-8 border-amber-400">
+        <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-800">Materi G • Jurnal Refleksi</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-800 mt-1">
+          💭 Apa yang Aku Pelajari Hari Ini?
+        </h2>
+
+        <form id="reflection-form" onsubmit="saveReflection(event)" class="mt-6 space-y-5">
+          <!-- Emoticon Mood Selector -->
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-2">Bagaimana perasaanmu belajar di ARTSYCLE hari ini?</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <button type="button" data-mood="😍 Sangat menyenangkan" onclick="selectMood(this)" class="mood-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-emerald-400 bg-white text-center transition">
+                <div class="text-3xl">😍</div>
+                <div class="text-xs font-bold text-slate-700 mt-1">Sangat menyenangkan</div>
+              </button>
+              <button type="button" data-mood="😊 Menyenangkan" onclick="selectMood(this)" class="mood-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-emerald-400 bg-white text-center transition">
+                <div class="text-3xl">😊</div>
+                <div class="text-xs font-bold text-slate-700 mt-1">Menyenangkan</div>
+              </button>
+              <button type="button" data-mood="🤔 Masih ingin belajar" onclick="selectMood(this)" class="mood-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-emerald-400 bg-white text-center transition">
+                <div class="text-3xl">🤔</div>
+                <div class="text-xs font-bold text-slate-700 mt-1">Masih ingin belajar</div>
+              </button>
+              <button type="button" data-mood="😐 Perlu bantuan" onclick="selectMood(this)" class="mood-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-emerald-400 bg-white text-center transition">
+                <div class="text-3xl">😐</div>
+                <div class="text-xs font-bold text-slate-700 mt-1">Perlu bantuan</div>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">1. Apa hal baru yang kamu pelajari?</label>
+            <textarea id="ref-q1" rows="2" required class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none" placeholder="Tulis jawabanmu..."></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">2. Sampah apa yang dapat dijadikan karya seni?</label>
+            <textarea id="ref-q2" rows="2" required class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none" placeholder="Tulis jawabanmu..."></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">3. Mengapa kita harus memilah sampah?</label>
+            <textarea id="ref-q3" rows="2" required class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none" placeholder="Tulis jawabanmu..."></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">4. Karya apa yang ingin kamu buat?</label>
+            <textarea id="ref-q4" rows="2" required class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none" placeholder="Tulis jawabanmu..."></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">5. Bagaimana cara kamu menjaga lingkungan?</label>
+            <textarea id="ref-q5" rows="2" required class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none" placeholder="Tulis jawabanmu..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-playful bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-7 py-3 rounded-xl shadow-md">
+            💾 Simpan Refleksi (+20 Poin)
+          </button>
+        </form>
+
+        <div id="reflection-saved-banner" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-sm font-semibold text-emerald-900"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <button onclick="navigateTo('dashboard')" class="btn-playful bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3 rounded-xl">
+          ← Kembali ke Menu Utama
+        </button>
+        <button onclick="completeModuleAndGo('reflection', 'closing')" class="btn-playful bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-bold px-6 py-3 rounded-xl shadow">
+          Lihat Halaman Penutup 🌟 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         10. HALAMAN PENUTUP
+         =================================================================== -->
+    <section id="view-closing" class="hidden min-h-[80vh] flex items-center justify-center px-4 py-10 animate-pop-in">
+      <div class="card-art max-w-3xl w-full p-8 sm:p-12 text-center border-4 border-emerald-300 bg-gradient-to-br from-emerald-50 via-white to-amber-50 space-y-6">
+        <div class="w-44 h-44 mx-auto rounded-full bg-emerald-100 p-3 shadow-inner flex items-center justify-center">
+          <svg class="w-full h-full animate-float-slow">
+            <use href="#mascot-artsy"></use>
+          </svg>
+        </div>
+
+        <div class="inline-flex items-center gap-2 bg-amber-200 text-amber-950 font-extrabold text-xs px-4 py-1.5 rounded-full">
+          <span>🌍</span> <span>SAHABAT BUMI &amp; SENIMAN CILIK</span>
+        </div>
+
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-emerald-700 leading-tight">
+          “YOU ARE A CREATIVE ECO ARTIST!”
+        </h2>
+
+        <p class="text-base sm:text-lg text-slate-700 font-semibold max-w-xl mx-auto leading-relaxed">
+          Kamu telah membuktikan bahwa barang bekas dapat menjadi karya yang luar biasa. Teruslah berkreasi dan jadilah sahabat bumi!
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button onclick="navigateTo('landing')" class="btn-playful bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display font-bold text-lg px-8 py-4 rounded-2xl shadow-lg border-b-4 border-emerald-700">
+            🏡 KEMBALI KE BERANDA
+          </button>
+          <button onclick="navigateTo('dashboard')" class="btn-playful bg-white hover:bg-amber-50 text-slate-800 font-display font-bold text-lg px-6 py-4 rounded-2xl border-2 border-amber-300">
+            🗺️ Menu Utama
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       ABOUT MODAL (TENTANG ARTSYCLE)
+       ===================================================================== -->
+  <div id="about-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="card-art max-w-lg w-full p-6 sm:p-8 relative animate-pop-in space-y-4">
+      <button onclick="closeAboutModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-700 font-bold flex items-center justify-center">
+        ✕
+      </button>
+      <div class="flex items-center gap-3">
+        <span class="text-3xl">♻️</span>
+        <div>
+          <h3 class="font-display text-2xl font-bold text-emerald-700">Tentang ARTSYCLE</h3>
+          <p class="text-xs font-bold text-orange-600">ART + RECYCLE • Seni Rupa Kelas V SD</p>
+        </div>
+      </div>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        <strong>ARTSYCLE</strong> adalah media pembelajaran digital interaktif yang mengajak siswa kelas V SD mengenali sampah organik, anorganik, dan residu, memilahnya dengan tepat, serta mengolah bahan bekas yang <strong>bersih dan aman</strong> menjadi karya seni rupa bernilai guna.
+      </p>
+      <div class="bg-emerald-50 p-3.5 rounded-xl border border-emerald-200 text-xs text-emerald-950 space-y-1">
+        <p class="font-bold">✨ Fitur Unggulan:</p>
+        <p>• Materi &amp; narasi suara interaktif, game drag-and-drop pemilahan sampah, galeri seni, perencana proyek dengan sketsa &amp; foto, kuis 15 soal bersertifikat, misi lapangan, dan jurnal refleksi.</p>
+        <p>• Progres &amp; skor tersimpan otomatis di browser (LocalStorage).</p>
+      </div>
+      <button onclick="closeAboutModal()" class="w-full btn-playful bg-emerald-500 text-white font-display font-bold py-3 rounded-xl">
+        Mengerti, Yuk Mulai!
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT APPLICATION LOGIC (STATE, LOCALSTORAGE, INTERACTIVITY)
+       ===================================================================== -->
+  <script>
+    /* ===================================================================
+       1. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+       =================================================================== */
+    const STORAGE_KEY = 'artcycle_v5_state_v1';
+
+    const DEFAULT_STATE = {
+      studentName: '',
+      points: 0,
+      visitedModules: {
+        knowWaste: false,
+        sortIt: false,
+        gallery: false,
+        createArt: false,
+        quiz: false,
+        mission: false,
+        reflection: false
+      },
+      bonusAwarded: {
+        sortComplete: false,
+        missionComplete: false,
+        reflectionComplete: false
+      },
+      bestQuizScore: null,
+      quizAnswers: {},
+      projectPlan: null,
+      missionData: {
+        items: [
+          { name: '', type: 'Anorganik', safe: 'Aman (Bersih & Kering)', idea: '' },
+          { name: '', type: 'Organik', safe: 'Aman (Bersih & Kering)', idea: '' },
+          { name: '', type: 'Anorganik', safe: 'Aman (Bersih & Kering)', idea: '' }
+        ],
+        sketch: '',
+        reason: '',
+        checks: [false, false, false]
+      },
+      reflectionData: {
+        mood: '',
+        q1: '',
+        q2: '',
+        q3: '',
+        q4: '',
+        q5: ''
+      }
+    };
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          visitedModules: { ...DEFAULT_STATE.visitedModules, ...(parsed.visitedModules || {}) },
+          bonusAwarded: { ...DEFAULT_STATE.bonusAwarded, ...(parsed.bonusAwarded || {}) },
+          missionData: { ...DEFAULT_STATE.missionData, ...(parsed.missionData || {}) },
+          reflectionData: { ...DEFAULT_STATE.reflectionData, ...(parsed.reflectionData || {}) }
+        };
+      } catch (err) {
+        console.error('Gagal memuat data LocalStorage:', err);
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        refreshDashboardUI();
+      } catch (err) {
+        console.error('Gagal menyimpan data ke LocalStorage:', err);
+      }
+    }
+
+    function addPoints(amount, reasonText = '') {
+      appState.points = (appState.points || 0) + amount;
+      saveState();
+      if (reasonText) {
+        showToast(`+${amount} Poin! ${reasonText}`, 'success');
+      }
+    }
+
+    /* ===================================================================
+       2. TOAST NOTIFICATION & NAVIGATION
+       =================================================================== */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colorMap = {
+        success: 'bg-emerald-600 text-white border-emerald-300',
+        error: 'bg-rose-600 text-white border-rose-300',
+        info: 'bg-slate-800 text-white border-slate-600'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border-2 shadow-xl font-bold text-sm animate-pop-in ${colorMap[type] || colorMap.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    const ALL_VIEWS = [
+      'landing',
+      'dashboard',
+      'knowWaste',
+      'sortIt',
+      'gallery',
+      'createArt',
+      'quiz',
+      'mission',
+      'reflection',
+      'closing'
+    ];
+
+    const VIEW_ID_MAP = {
+      landing: 'view-landing',
+      dashboard: 'view-dashboard',
+      knowWaste: 'view-know-waste',
+      sortIt: 'view-sort-it',
+      gallery: 'view-gallery',
+      createArt: 'view-create-art',
+      quiz: 'view-quiz',
+      mission: 'view-mission',
+      reflection: 'view-reflection',
+      closing: 'view-closing'
+    };
+
+    function navigateTo(viewKey) {
+      stopSpeech();
+      if (!VIEW_ID_MAP[viewKey]) return;
+
+      ALL_VIEWS.forEach(k => {
+        const sec = document.getElementById(VIEW_ID_MAP[k]);
+        if (sec) sec.classList.add('hidden');
+      });
+
+      const target = document.getElementById(VIEW_ID_MAP[viewKey]);
+      if (target) {
+        target.classList.remove('hidden');
+        // Re-trigger animation cleanly
+        target.classList.remove('animate-pop-in');
+        void target.offsetWidth;
+        target.classList.add('animate-pop-in');
+      }
+
+      const header = document.getElementById('app-header');
+      if (viewKey === 'landing') {
+        header.classList.add('hidden');
+      } else {
+        header.classList.remove('hidden');
+      }
+
+      if (appState.visitedModules.hasOwnProperty(viewKey)) {
+        appState.visitedModules[viewKey] = true;
+        saveState();
+      }
+
+      if (viewKey === 'createArt') {
+        setTimeout(initSketchCanvas, 60);
+        populateProjectFormFromState();
+      } else if (viewKey === 'quiz') {
+        renderQuizQuestion();
+      } else if (viewKey === 'mission') {
+        renderMissionUI();
+      } else if (viewKey === 'reflection') {
+        populateReflectionUI();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function completeModuleAndGo(currentKey, nextKey) {
+      if (appState.visitedModules.hasOwnProperty(currentKey)) {
+        appState.visitedModules[currentKey] = true;
+        saveState();
+      }
+      navigateTo(nextKey);
+    }
+
+    function openAboutModal() {
+      document.getElementById('about-modal').classList.remove('hidden');
+    }
+    function closeAboutModal() {
+      document.getElementById('about-modal').classList.add('hidden');
+    }
+
+    /* ===================================================================
+       3. DASHBOARD MENU & PROGRESS RENDERING
+       =================================================================== */
+    const MENU_ITEMS = [
+      {
+        key: 'knowWaste',
+        code: 'A',
+        title: "Let's Know Waste!",
+        subtitle: 'Kenali sampah organik, anorganik, residu & 3R',
+        icon: '🌿',
+        badgeColor: 'bg-emerald-100 text-emerald-800',
+        borderHover: 'hover:border-emerald-400'
+      },
+      {
+        key: 'sortIt',
+        code: 'B',
+        title: "Let's Sort It!",
+        subtitle: 'Game drag & drop jadi detektif pemilah sampah',
+        icon: '🕵️',
+        badgeColor: 'bg-orange-100 text-orange-800',
+        borderHover: 'hover:border-orange-400'
+      },
+      {
+        key: 'gallery',
+        code: 'C',
+        title: 'Art Inspiration Gallery',
+        subtitle: 'Ide karya seni kertas, plastik, alam & campuran',
+        icon: '🖼️',
+        badgeColor: 'bg-sky-100 text-sky-800',
+        borderHover: 'hover:border-sky-400'
+      },
+      {
+        key: 'createArt',
+        code: 'D',
+        title: "Let's Create Art!",
+        subtitle: 'Proyek My Recycled Art Project & lembar rencana',
+        icon: '🛠️',
+        badgeColor: 'bg-amber-100 text-amber-800',
+        borderHover: 'hover:border-amber-400'
+      },
+      {
+        key: 'quiz',
+        code: 'E',
+        title: 'ARTSYCLE Quiz',
+        subtitle: '15 soal tantangan & sertifikat digital',
+        icon: '🏆',
+        badgeColor: 'bg-purple-100 text-purple-800',
+        borderHover: 'hover:border-purple-400'
+      },
+      {
+        key: 'mission',
+        code: 'F',
+        title: 'Creative Mission',
+        subtitle: 'Misi rahasia penyelamat bumi di sekitarmu',
+        icon: '🌍',
+        badgeColor: 'bg-teal-100 text-teal-800',
+        borderHover: 'hover:border-teal-400'
+      },
+      {
+        key: 'reflection',
+        code: 'G',
+        title: 'My Reflection',
+        subtitle: 'Ceritakan pengalaman belajar & perasaanmu',
+        icon: '💭',
+        badgeColor: 'bg-pink-100 text-pink-800',
+        borderHover: 'hover:border-pink-400'
+      }
+    ];
+
+    function refreshDashboardUI() {
+      const displayName = appState.studentName && appState.studentName.trim()
+        ? appState.studentName.trim()
+        : 'Sahabat Kreasi';
+
+      const nameEl = document.getElementById('display-student-name');
+      const inputEl = document.getElementById('input-student-name');
+      if (nameEl) nameEl.textContent = displayName;
+      if (inputEl && document.activeElement !== inputEl) {
+        inputEl.value = appState.studentName || '';
+      }
+
+      const keys = Object.keys(appState.visitedModules);
+      const doneCount = keys.filter(k => appState.visitedModules[k]).length;
+      const pct = Math.round((doneCount / keys.length) * 100);
+
+      const pctEl = document.getElementById('dash-progress-pct');
+      const barEl = document.getElementById('dash-progress-bar');
+      const detailEl = document.getElementById('dash-progress-detail');
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (detailEl) detailEl.textContent = `${doneCount} dari ${keys.length} modul dijelajahi`;
+
+      const quizScoreEl = document.getElementById('dash-quiz-score');
+      if (quizScoreEl) {
+        quizScoreEl.textContent = appState.bestQuizScore !== null ? `${appState.bestQuizScore}` : '-';
+      }
+
+      const totalPtsEl = document.getElementById('dash-total-points');
+      const headerPtsEl = document.getElementById('header-points');
+      if (totalPtsEl) totalPtsEl.textContent = appState.points || 0;
+      if (headerPtsEl) headerPtsEl.textContent = appState.points || 0;
+
+      const grid = document.getElementById('dashboard-menu-grid');
+      if (grid) {
+        grid.innerHTML = MENU_ITEMS.map(item => {
+          const isVisited = !!appState.visitedModules[item.key];
+          return `
+            <button
+              onclick="navigateTo('${item.key}')"
+              class="card-art ${item.borderHover} p-5 text-left flex flex-col justify-between group cursor-pointer btn-playful"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${item.badgeColor}">
+                    MENU ${item.code}
+                  </span>
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isVisited ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}">
+                    ${isVisited ? '✓ Dikunjungi' : 'Baru'}
+                  </span>
+                </div>
+                <div class="flex items-center gap-3.5">
+                  <div class="w-14 h-14 rounded-2xl bg-creamArt flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition-transform">
+                    ${item.icon}
+                  </div>
+                  <div>
+                    <h4 class="font-display text-lg font-bold text-slate-800 group-hover:text-emerald-700 transition-colors">
+                      ${item.title}
+                    </h4>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-snug">
+                      ${item.subtitle}
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-emerald-700">
+                <span>Buka Aktivitas</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function saveStudentName() {
+      const input = document.getElementById('input-student-name');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('Silakan ketik namamu terlebih dahulu ya!', 'error');
+        return;
+      }
+      appState.studentName = val;
+      saveState();
+      showToast(`Halo, ${val}! Namamu sudah tersimpan.`, 'success');
+    }
+
+    /* ===================================================================
+       4. MATERI 1: AUDIO NARRATION (WEB SPEECH API) & SCROLL HELPER
+       =================================================================== */
+    function readWasteMaterial() {
+      if (!('speechSynthesis' in window)) {
+        showToast('Browser ini belum mendukung fitur suara otomatis, tapi kamu bisa membaca materinya di bawah ya!', 'info');
+        return;
+      }
+      stopSpeech();
+      const text = `
+        Halo sahabat ARTSYCLE! Mari kita kenali sampah di sekitar kita.
+        Sampah adalah sisa kegiatan manusia atau proses alam yang sudah tidak dipakai lagi bentuk aslinya.
+        Ada tiga jenis sampah utama. Pertama, sampah organik, seperti daun kering, ranting, kulit buah, dan sisa sayuran.
+        Kedua, sampah anorganik, seperti botol plastik bersih, kardus, kertas, kaleng bersih, dan tutup botol. Ingat, tidak semua sampah anorganik otomatis bisa langsung dipakai ulang, dan harus bersih serta aman.
+        Ketiga, sampah residu, seperti tisu kotor dan bungkus multilapis yang tidak dapat didaur ulang melalui fasilitas setempat.
+        Yuk terapkan prinsip 3R: Reduce, Reuse, dan Recycle, serta ciptakan karya seni yang ramah lingkungan!
+      `;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'id-ID';
+      utter.rate = 0.96;
+      utter.onend = () => {
+        document.getElementById('btn-stop-audio').classList.add('hidden');
+      };
+      document.getElementById('btn-stop-audio').classList.remove('hidden');
+      document.getElementById('btn-stop-audio').classList.add('flex');
+      window.speechSynthesis.speak(utter);
+      showToast('Membacakan materi Kenali Sampah...', 'info');
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      const btn = document.getElementById('btn-stop-audio');
+      if (btn) {
+        btn.classList.add('hidden');
+        btn.classList.remove('flex');
+      }
+    }
+
+    function scrollToExamples() {
+      const el = document.getElementById('waste-examples-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* ===================================================================
+       5. MATERI 2: LET'S SORT IT! (DRAG AND DROP + TAP FALLBACK)
+       =================================================================== */
+    const SORT_ITEMS = [
+      { id: 'botol', name: 'Botol plastik', icon: '#icon-bottle', category: 'anorganik', explanation: 'Botol plastik termasuk sampah anorganik. Jika dicuci bersih dan tidak tajam, dapat diolah menjadi pot tanaman atau tempat pensil.' },
+      { id: 'daun', name: 'Daun kering', icon: '#icon-leaf', category: 'organik', explanation: 'Daun kering berasal dari tumbuhan sehingga termasuk sampah organik. Daun kering yang bersih dapat dipakai untuk kolase alam!' },
+      { id: 'kardus', name: 'Kardus', icon: '#icon-cardboard', category: 'anorganik', explanation: 'Kardus termasuk sampah anorganik berbahan kertas tebal. Sangat bagus untuk membuat diorama, miniatur rumah, atau mainan konstruksi.' },
+      { id: 'kertas', name: 'Kertas bekas', icon: '#icon-paper', category: 'anorganik', explanation: 'Kertas bekas bersih termasuk sampah anorganik yang cocok untuk kolase, mozaik, atau lipatan seni.' },
+      { id: 'kaleng', name: 'Kaleng bersih', icon: '#icon-can', category: 'anorganik', explanation: 'Kaleng bersih termasuk sampah anorganik. Pastikan tepinya tidak tajam dan sudah dicuci bersih sebelum dijadikan wadah karya.' },
+      { id: 'pisang', name: 'Kulit pisang', icon: '#icon-banana', category: 'organik', explanation: 'Kulit pisang adalah sisa buah yang mudah terurai sehingga termasuk sampah organik.' },
+      { id: 'tisu', name: 'Tisu kotor', icon: '#icon-tissue', category: 'residu', explanation: 'Tisu kotor termasuk sampah residu dan tidak aman/tidak sesuai untuk dijadikan bahan karya seni.' },
+      { id: 'ranting', name: 'Ranting', icon: '#icon-twig', category: 'organik', explanation: 'Ranting pohon berasal dari bahan alam (organik). Ranting kering yang aman bisa dimanfaatkan untuk kerajinan alam.' },
+      { id: 'tutup', name: 'Tutup botol', icon: '#icon-cap', category: 'anorganik', explanation: 'Tutup botol termasuk sampah anorganik plastik. Sangat seru dipakai untuk roda mainan, mozaik, atau hiasan.' }
+    ];
+
+    let sortState = {
+      score: 0,
+      placed: {}, // itemId -> category
+      selectedId: null,
+      draggedId: null
+    };
+
+    function initSortGame() {
+      sortState = { score: 0, placed: {}, selectedId: null, draggedId: null };
+      renderSortBoard();
+    }
+
+    function resetSortGame() {
+      initSortGame();
+      const fb = document.getElementById('sort-feedback-box');
+      fb.className = 'mt-4 p-4 rounded-2xl bg-slate-100 border-2 border-slate-200 text-sm font-semibold text-slate-700';
+      fb.innerHTML = '🔄 Permainan diulang! Silakan pilah kembali semua benda ke tempat yang tepat.';
+      showToast('Permainan pemilahan sampah dimulai ulang!', 'info');
+    }
+
+    function renderSortBoard() {
+      const pool = document.getElementById('sort-items-pool');
+      const remaining = SORT_ITEMS.filter(it => !sortState.placed[it.id]);
+
+      pool.innerHTML = remaining.map(item => {
+        const isSel = sortState.selectedId === item.id;
+        return `
+          <div
+            draggable="true"
+            data-id="${item.id}"
+            ondragstart="handleDragStart(event, '${item.id}')"
+            onclick="selectSortItem('${item.id}')"
+            class="draggable-item p-3 rounded-2xl border-2 ${isSel ? 'border-orange-500 bg-orange-50 ring-4 ring-orange-200' : 'border-slate-200 bg-white hover:border-emerald-400'} flex flex-col items-center text-center shadow-xs transition"
+          >
+            <svg class="w-11 h-11 mb-1.5"><use href="${item.icon}"></use></svg>
+            <span class="text-xs sm:text-sm font-extrabold text-slate-800">${item.name}</span>
+          </div>
+        `;
+      }).join('');
+
+      if (remaining.length === 0) {
+        pool.innerHTML = `
+          <div class="col-span-full p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-center">
+            <p class="font-display text-xl font-bold text-emerald-800">🎉 Hebat! Semua 9 benda sudah berhasil dipilah!</p>
+            <p class="text-sm text-emerald-700 mt-1">Skor pemilahanmu: <strong>${sortState.score} Poin</strong>.</p>
+          </div>
+        `;
+      }
+
+      ['organik', 'anorganik', 'residu'].forEach(cat => {
+        const listEl = document.getElementById(`sorted-list-${cat}`);
+        const itemsInCat = SORT_ITEMS.filter(it => sortState.placed[it.id] === cat);
+        listEl.innerHTML = itemsInCat.map(it => `
+          <span class="inline-flex items-center gap-1 bg-white px-2.5 py-1 rounded-full text-xs font-bold text-slate-800 border border-slate-200 shadow-2xs animate-pop-in">
+            <span>✓</span> ${it.name}
+          </span>
+        `).join('');
+      });
+
+      const placedCount = Object.keys(sortState.placed).length;
+      const pct = Math.round((placedCount / SORT_ITEMS.length) * 100);
+      document.getElementById('sort-progress-text').textContent = `${placedCount} / ${SORT_ITEMS.length} Benda`;
+      document.getElementById('sort-progress-bar').style.width = `${pct}%`;
+      document.getElementById('sort-score-text').textContent = `${sortState.score} Poin`;
+
+      const selObj = SORT_ITEMS.find(i => i.id === sortState.selectedId);
+      document.getElementById('sort-selected-item').textContent = selObj ? `Terpilih: ${selObj.name}` : 'Belum ada benda dipilih';
+
+      if (placedCount === SORT_ITEMS.length && !appState.bonusAwarded.sortComplete) {
+        appState.bonusAwarded.sortComplete = true;
+        saveState();
+        addPoints(25, 'Menyelesaikan misi Detektif Sampah!');
+      }
+    }
+
+    function selectSortItem(id) {
+      if (sortState.placed[id]) return;
+      sortState.selectedId = (sortState.selectedId === id) ? null : id;
+      renderSortBoard();
+    }
+
+    function handleDragStart(e, id) {
+      sortState.draggedId = id;
+      sortState.selectedId = id;
+      if (e.dataTransfer) {
+        e.dataTransfer.setData('text/plain', id);
+      }
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      const bin = e.currentTarget;
+      bin.classList.add('drop-zone-active');
+    }
+
+    function handleDragLeave(e) {
+      e.currentTarget.classList.remove('drop-zone-active');
+    }
+
+    function handleDrop(e, category) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drop-zone-active');
+      const id = (e.dataTransfer && e.dataTransfer.getData('text/plain')) || sortState.draggedId || sortState.selectedId;
+      evaluateSortPlacement(id, category);
+    }
+
+    function handleBinTap(category) {
+      if (!sortState.selectedId) return;
+      evaluateSortPlacement(sortState.selectedId, category);
+    }
+
+    function evaluateSortPlacement(id, targetCategory) {
+      if (!id || sortState.placed[id]) return;
+      const item = SORT_ITEMS.find(i => i.id === id);
+      if (!item) return;
+
+      const fb = document.getElementById('sort-feedback-box');
+      const binEl = document.getElementById(`bin-${targetCategory}`);
+
+      if (item.category === targetCategory) {
+        sortState.placed[id] = targetCategory;
+        sortState.score += 15;
+        sortState.draggedId = null;
+        sortState.selectedId = null;
+        addPoints(15, `Memilah ${item.name} dengan tepat`);
+
+        fb.className = 'mt-4 p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-sm font-semibold text-emerald-900 animate-pop-in';
+        fb.innerHTML = `✅ <strong>Benar! (${item.name} → ${targetCategory.toUpperCase()})</strong> — ${item.explanation}`;
+        renderSortBoard();
+      } else {
+        sortState.score = Math.max(0, sortState.score - 5);
+        binEl.classList.remove('animate-shake');
+        void binEl.offsetWidth;
+        binEl.classList.add('animate-shake');
+
+        fb.className = 'mt-4 p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 text-sm font-semibold text-rose-900 animate-pop-in';
+        fb.innerHTML = `❌ <strong>Belum tepat untuk ${item.name}!</strong> Coba perhatikan karakteristik bahannya. ${item.explanation}`;
+        renderSortBoard();
+      }
+    }
+
+    /* ===================================================================
+       6. MATERI 3: ART INSPIRATION GALLERY
+       =================================================================== */
+    const GALLERY_ITEMS = [
+      // A. PAPER ART
+      { id: 'p1', cat: 'PAPER ART', title: 'Kolase dari kertas bekas', emoji: '✂️', materials: 'Kertas warna bekas yang bersih, kertas gambar bekas, lem kertas aman', technique: 'Kolase (menempel potongan kertas pada bidang datar)', aesthetics: 'Perpaduan warna dan bentuk potongan kertas menciptakan tekstur ceria.', benefit: 'Memanfaatkan sisa kertas agar tidak terbuang dan melatih ketelitian.' },
+      { id: 'p2', cat: 'PAPER ART', title: 'Mozaik dari potongan kertas', emoji: '🧩', materials: 'Kertas bekas aneka warna, papan karton/kertas tebal, lem', technique: 'Mozaik (menyusun potongan kecil berpola dengan celah teratur)', aesthetics: 'Pola kepingan kecil membentuk gambar yang rapi dan artistik.', benefit: 'Melatih kesabaran serta mengolah kertas sisa menjadi hiasan.' },
+      { id: 'p3', cat: 'PAPER ART', title: 'Hiasan dinding', emoji: '🎀', materials: 'Kertas lipat/kertas bekas bersih, benang, kardus tipis', technique: 'Melipat, menggunting (dengan pendampingan), dan merangkai', aesthetics: 'Memberi nuansa hidup dan warna pada dinding kamar atau kelas.', benefit: 'Memperindah ruangan sekaligus mengurangi sampah kertas.' },
+      { id: 'p4', cat: 'PAPER ART', title: 'Diorama dari kardus', emoji: '🏞️', materials: 'Kardus bekas bersih, kertas bekas, cat/krayon, lem', technique: 'Konstruksi & menempel lapisan kedalaman', aesthetics: 'Tampilan tiga dimensi yang bercerita tentang lingkungan atau alam.', benefit: 'Media belajar visual yang menarik dan melatih kreativitas ruang.' },
+      { id: 'p5', cat: 'PAPER ART', title: 'Miniatur rumah dari kardus', emoji: '🏡', materials: 'Kardus bekas, potongan kertas, tutup botol sebagai hiasan', technique: 'Konstruksi (merakit bidang menjadi bentuk bangunan)', aesthetics: 'Bentuk atap, jendela, dan pintu mini yang unik dan menggemaskan.', benefit: 'Melatih keterampilan merancang bangun ruang secara sederhana.' },
+
+      // B. PLASTIC ART
+      { id: 'pl1', cat: 'PLASTIC ART', title: 'Bunga hias dari plastik bersih', emoji: '🌸', materials: 'Botol/kemasan plastik bersih & aman, sedotan/stik bekas, cat/spidol', technique: 'Membentuk kelopak & merangkai', aesthetics: 'Kelopak warna-warni yang tidak mudah layu untuk vas meja.', benefit: 'Mengurangi sampah plastik sekali pakai menjadi dekorasi ceria.' },
+      { id: 'pl2', cat: 'PLASTIC ART', title: 'Pot tanaman dari botol plastik', emoji: '🪴', materials: 'Botol plastik bersih (bagian bawah), tanah, tanaman kecil/daun hias', technique: 'Memotong dengan bantuan guru/orang tua & menghias permukaan', aesthetics: 'Dapat dilukis motif lucu agar tampak segar dan ramah lingkungan.', benefit: 'Memiliki nilai guna nyata untuk menanam tanaman hijau.' },
+      { id: 'pl3', cat: 'PLASTIC ART', title: 'Tempat pensil', emoji: '✏️', materials: 'Botol plastik bersih, kertas kado/kertas bekas, lem, hiasan aman', technique: 'Melapisi permukaan & menempel dekorasi', aesthetics: 'Rapi, berwarna, dan membuat meja belajar lebih tertata.', benefit: 'Membantu merapikan pensil, pulpen, dan penggaris.' },
+      { id: 'pl4', cat: 'PLASTIC ART', title: 'Hiasan dekoratif', emoji: '🎐', materials: 'Potongan plastik bersih tidak tajam, tali/benang, manik-manik bekas', technique: 'Meronce & menggantung', aesthetics: 'Bergerak lembut tertiup angin dan memantulkan cahaya.', benefit: 'Menghias sudut ruangan dengan bahan bekas bernilai.' },
+
+      // C. NATURAL ART
+      { id: 'n1', cat: 'NATURAL ART', title: 'Kolase daun kering', emoji: '🍂', materials: 'Daun kering yang bersih & jatuh alami, ranting kecil, papan kertas, lem', technique: 'Kolase bahan alam', aesthetics: 'Warna cokelat, kuning, dan hijau kering memberi kesan hangat alami.', benefit: 'Memanfaatkan daun gugur dan melatih kepekaan terhadap alam.' },
+      { id: 'n2', cat: 'NATURAL ART', title: 'Lukisan tekstur dari bahan alam', emoji: '🎨', materials: 'Ranting kering, daun kering, pasir bersih, cat air/krayon', technique: 'Melukis bertekstur & menempel', aesthetics: 'Permukaan karya terasa kaya tekstur dan dekat dengan alam.', benefit: 'Mengasah ekspresi seni dengan bahan sekitar yang aman.' },
+      { id: 'n3', cat: 'NATURAL ART', title: 'Mozaik biji-bijian', emoji: '🌻', materials: 'Biji-bijian kering yang aman (seperti kacang hijau/biji jagung kering sisa dapur yang layak), papan, lem', technique: 'Mozaik', aesthetics: 'Susunan biji-bijian membentuk pola rapi dan bernuansa hangat.', benefit: 'Melatih ketekunan dan kreativitas menyusun pola.' },
+
+      // D. MIXED MATERIAL ART
+      { id: 'm1', cat: 'MIXED MATERIAL ART', title: 'Robot dari kardus dan tutup botol', emoji: '🤖', materials: 'Kardus bekas bersih, tutup botol plastik, kertas bekas, lem', technique: 'Konstruksi & merakit gabungan bahan', aesthetics: 'Karakter robot lucu penuh imajinasi dari berbagai bentuk.', benefit: 'Menggabungkan beragam bahan bekas menjadi mainan kreatif.' },
+      { id: 'm2', cat: 'MIXED MATERIAL ART', title: 'Miniatur kendaraan', emoji: '🚗', materials: 'Kardus/botol plastik bersih, tutup botol sebagai roda, stik/sumbu aman', technique: 'Konstruksi & perakitan', aesthetics: 'Bentuk mobil atau kereta mini yang unik dan menarik.', benefit: 'Mengembangkan ide rekayasa sederhana dan kreativitas.' },
+      { id: 'm3', cat: 'MIXED MATERIAL ART', title: 'Patung sederhana dari bahan bekas yang aman', emoji: '🗿', materials: 'Kardus, kertas bekas, tutup botol, bahan aman tanpa bagian tajam', technique: 'Konstruksi & membentuk volume', aesthetics: 'Bentuk tiga dimensi yang ekspresif dan berkarakter.', benefit: 'Melatih imajinasi bentuk dan kepedulian lingkungan.' }
+    ];
+
+    const GALLERY_CATS = ['SEMUA', 'PAPER ART', 'PLASTIC ART', 'NATURAL ART', 'MIXED MATERIAL ART'];
+    let activeGalleryCat = 'SEMUA';
+
+    function initGallery() {
+      renderGalleryTabs();
+      renderGalleryGrid();
+    }
+
+    function renderGalleryTabs() {
+      const wrap = document.getElementById('gallery-tabs');
+      wrap.innerHTML = GALLERY_CATS.map(cat => {
+        const active = activeGalleryCat === cat;
+        return `
+          <button
+            onclick="selectGalleryCat('${cat}')"
+            class="btn-playful px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold ${active ? 'bg-emerald-500 text-white shadow' : 'bg-slate-100 text-slate-700 hover:bg-emerald-50'}"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectGalleryCat(cat) {
+      activeGalleryCat = cat;
+      renderGalleryTabs();
+      renderGalleryGrid();
+    }
+
+    function renderGalleryGrid() {
+      const grid = document.getElementById('gallery-grid');
+      const filtered = activeGalleryCat === 'SEMUA'
+        ? GALLERY_ITEMS
+        : GALLERY_ITEMS.filter(item => item.cat === activeGalleryCat);
+
+      grid.innerHTML = filtered.map(item => `
+        <div
+          onclick="openGalleryDetail('${item.id}')"
+          class="card-art p-5 cursor-pointer hover:border-emerald-400 flex flex-col justify-between btn-playful"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">${item.cat}</span>
+              <span class="text-xs font-bold text-emerald-700">Lihat Detail →</span>
+            </div>
+            <div class="h-28 rounded-2xl bg-gradient-to-br from-creamArt to-emerald-50 flex items-center justify-center text-5xl mb-3 border border-emerald-100">
+              ${item.emoji}
+            </div>
+            <h4 class="font-display text-lg font-bold text-slate-800">${item.title}</h4>
+            <p class="text-xs text-slate-600 mt-1 line-clamp-2"><strong>Teknik:</strong> ${item.technique}</p>
+          </div>
+          <p class="text-xs text-emerald-700 font-bold mt-3">Klik untuk info lengkap</p>
+        </div>
+      `).join('');
+    }
+
+    function openGalleryDetail(id) {
+      const item = GALLERY_ITEMS.find(g => g.id === id);
+      if (!item) return;
+
+      document.getElementById('gallery-modal-content').innerHTML = `
+        <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-sky-100 text-sky-800">${item.cat}</span>
+        <div class="my-4 h-36 rounded-2xl bg-gradient-to-br from-amber-50 to-emerald-100 flex items-center justify-center text-6xl border border-emerald-200">
+          ${item.emoji}
+        </div>
+        <h3 class="font-display text-2xl font-bold text-slate-900">${item.title}</h3>
+        <div class="mt-4 space-y-3 text-sm text-slate-700">
+          <div class="p-3 rounded-xl bg-slate-50">
+            <strong class="text-emerald-800">🧩 Bahan yang Digunakan:</strong>
+            <p class="mt-0.5">${item.materials}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50">
+            <strong class="text-sky-800">🖌️ Teknik Seni Rupa:</strong>
+            <p class="mt-0.5">${item.technique}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50">
+            <strong class="text-purple-800">✨ Nilai Estetika:</strong>
+            <p class="mt-0.5">${item.aesthetics}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50">
+            <strong class="text-emerald-900">🌱 Manfaat Karya:</strong>
+            <p class="mt-0.5">${item.benefit}</p>
+          </div>
+        </div>
+        <p class="text-[11px] text-amber-800 font-bold mt-4">⚠️ Selalu pastikan bahan bersih, kering, aman, dan gunakan alat potong dengan pendampingan.</p>
+      `;
+      document.getElementById('gallery-detail-modal').classList.remove('hidden');
+    }
+
+    function closeGalleryModal() {
+      document.getElementById('gallery-detail-modal').classList.add('hidden');
+    }
+
+    /* ===================================================================
+       7. MATERI 4: LET'S CREATE ART! (PROJECT PLANNER + CANVAS + PHOTO)
+       =================================================================== */
+    let sketchCtx = null;
+    let isDrawingSketch = false;
+
+    function initSketchCanvas() {
+      const canvas = document.getElementById('sketch-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0) {
+        canvas.width = Math.floor(rect.width);
+      }
+      sketchCtx = canvas.getContext('2d');
+      sketchCtx.lineWidth = 3.5;
+      sketchCtx.lineCap = 'round';
+      sketchCtx.lineJoin = 'round';
+      sketchCtx.strokeStyle = '#047857';
+
+      // Restore saved sketch if available
+      if (appState.projectPlan && appState.projectPlan.sketchDataUrl) {
+        const img = new Image();
+        img.onload = () => sketchCtx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        img.src = appState.projectPlan.sketchDataUrl;
+      }
+
+      canvas.onpointerdown = (e) => {
+        isDrawingSketch = true;
+        const pos = getCanvasPos(canvas, e);
+        sketchCtx.beginPath();
+        sketchCtx.moveTo(pos.x, pos.y);
+      };
+      canvas.onpointermove = (e) => {
+        if (!isDrawingSketch) return;
+        const pos = getCanvasPos(canvas, e);
+        sketchCtx.lineTo(pos.x, pos.y);
+        sketchCtx.stroke();
+      };
+      canvas.onpointerup = () => { isDrawingSketch = false; };
+      canvas.onpointerleave = () => { isDrawingSketch = false; };
+    }
+
+    function getCanvasPos(canvas, e) {
+      const r = canvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - r.left) / r.width) * canvas.width,
+        y: ((e.clientY - r.top) / r.height) * canvas.height
+      };
+    }
+
+    function clearSketchCanvas() {
+      const canvas = document.getElementById('sketch-canvas');
+      if (!canvas || !sketchCtx) return;
+      sketchCtx.clearRect(0, 0, canvas.width, canvas.height);
+      if (appState.projectPlan) {
+        appState.projectPlan.sketchDataUrl = '';
+        saveState();
+      }
+    }
+
+    function handleProjectPhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const wrap = document.getElementById('proj-photo-preview-wrap');
+        const img = document.getElementById('proj-photo-preview');
+        img.src = ev.target.result;
+        wrap.classList.remove('hidden');
+        if (!appState.projectPlan) appState.projectPlan = {};
+        appState.projectPlan.photoDataUrl = ev.target.result;
+        saveState();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function populateProjectFormFromState() {
+      const p = appState.projectPlan;
+      document.getElementById('proj-student-name').value = (p && p.studentName) || appState.studentName || '';
+      if (!p) return;
+      document.getElementById('proj-art-name').value = p.artName || '';
+      document.getElementById('proj-art-type').value = p.artType || 'Kolase';
+      document.getElementById('proj-technique').value = p.technique || '';
+      document.getElementById('proj-materials').value = p.materials || '';
+      document.getElementById('proj-tools').value = p.tools || '';
+      document.getElementById('proj-sketch-desc').value = p.sketchDesc || '';
+      document.getElementById('proj-purpose').value = p.purpose || '';
+      document.getElementById('proj-message').value = p.message || '';
+
+      if (p.photoDataUrl) {
+        document.getElementById('proj-photo-preview').src = p.photoDataUrl;
+        document.getElementById('proj-photo-preview-wrap').classList.remove('hidden');
+      }
+      renderSavedProjectSummary(p);
+    }
+
+    function saveProjectPlan(e) {
+      e.preventDefault();
+      const canvas = document.getElementById('sketch-canvas');
+      const sketchDataUrl = canvas ? canvas.toDataURL('image/png') : '';
+
+      const plan = {
+        studentName: document.getElementById('proj-student-name').value.trim(),
+        artName: document.getElementById('proj-art-name').value.trim(),
+        artType: document.getElementById('proj-art-type').value,
+        technique: document.getElementById('proj-technique').value.trim(),
+        materials: document.getElementById('proj-materials').value.trim(),
+        tools: document.getElementById('proj-tools').value.trim(),
+        sketchDesc: document.getElementById('proj-sketch-desc').value.trim(),
+        purpose: document.getElementById('proj-purpose').value.trim(),
+        message: document.getElementById('proj-message').value.trim(),
+        sketchDataUrl,
+        photoDataUrl: (appState.projectPlan && appState.projectPlan.photoDataUrl) || ''
+      };
+
+      const isFirstSave = !appState.projectPlan;
+      appState.projectPlan = plan;
+      if (plan.studentName && !appState.studentName) {
+        appState.studentName = plan.studentName;
+      }
+      saveState();
+      renderSavedProjectSummary(plan);
+
+      if (isFirstSave) {
+        addPoints(25, 'Menyimpan rancangan proyek seni!');
+      } else {
+        showToast('Rancangan proyek seni berhasil diperbarui!', 'success');
+      }
+    }
+
+    function renderSavedProjectSummary(p) {
+      const box = document.getElementById('saved-project-summary');
+      if (!p || !p.artName) return;
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <h4 class="font-display text-lg font-bold text-emerald-900">✅ Rancangan Tersimpan: "${p.artName}"</h4>
+        <p class="mt-1"><strong>Seniman:</strong> ${p.studentName} • <strong>Jenis:</strong> ${p.artType} • <strong>Teknik:</strong> ${p.technique}</p>
+        <p class="mt-1"><strong>Bahan:</strong> ${p.materials}</p>
+        <p class="mt-1"><strong>Pesan Lingkungan:</strong> "${p.message}"</p>
+      `;
+    }
+
+    /* ===================================================================
+       8. ARTSYCLE QUIZ (15 QUESTIONS ACROSS 5 TOPICS & C1-C4)
+       =================================================================== */
+    const QUIZ_QUESTIONS = [
+      // 1-3: Pengertian dan jenis sampah
+      {
+        id: 1,
+        topic: 'Pengertian & Jenis Sampah (C1)',
+        question: 'Daun kering yang ditemukan di halaman sekolah termasuk sampah ....',
+        options: ['Organik', 'Plastik', 'Logam', 'Residu'],
+        answer: 0,
+        explanation: 'Daun kering berasal dari tumbuhan (makhluk hidup) dan mudah terurai secara alami sehingga termasuk sampah organik.'
+      },
+      {
+        id: 2,
+        topic: 'Pengertian & Jenis Sampah (C2)',
+        question: 'Tisu kotor bekas pakai dan bungkus multilapis yang tidak dapat didaur ulang melalui fasilitas setempat termasuk kelompok sampah ....',
+        options: ['Organik murni', 'Residu', 'Logam mulia', 'Pupuk kompos'],
+        answer: 1,
+        explanation: 'Sampah residu adalah sampah sisa yang sulit didaur ulang atau tidak dapat diproses melalui fasilitas daur ulang biasa.'
+      },
+      {
+        id: 3,
+        topic: 'Pengertian & Jenis Sampah (C2)',
+        question: 'Mengapa sampah anorganik tidak otomatis semuanya dapat langsung digunakan kembali untuk membuat karya seni?',
+        options: [
+          'Karena semua plastik pasti beracun',
+          'Karena bisa saja kotor, berbau, tajam, atau berbahaya sehingga perlu dipilih yang bersih dan aman',
+          'Karena sampah anorganik selalu menghilang dalam sehari',
+          'Karena tidak boleh disentuh tangan'
+        ],
+        answer: 1,
+        explanation: 'Sampah anorganik harus dipilah dan dibersihkan dulu. Benda yang kotor, berbau, atau tajam tidak aman dipakai berkarya.'
+      },
+
+      // 4-6: Pemilahan sampah
+      {
+        id: 4,
+        topic: 'Pemilahan Sampah (C3)',
+        question: 'Di meja belajar terdapat kulit pisang, botol plastik bersih, dan tisu kotor. Ke mana botol plastik bersih seharusnya dipilah?',
+        options: ['Tempat sampah organik', 'Tempat sampah anorganik', 'Tempat sampah residu', 'Selokan air'],
+        answer: 1,
+        explanation: 'Botol plastik termasuk bahan anorganik. Jika bersih dan aman, botol plastik dapat dimanfaatkan untuk karya seni.'
+      },
+      {
+        id: 5,
+        topic: 'Pemilahan Sampah (C4)',
+        question: 'Budi menemukan kaleng bekas dengan pinggiran tajam dan pecahan kaca di dekat tempat sampah. Apa tindakan paling tepat dan aman yang harus dilakukan Budi?',
+        options: [
+          'Memungutnya dengan tangan kosong untuk membuat patung',
+          'Melemparkannya ke halaman rumah tetangga',
+          'Tidak memegangnya sendiri dan melaporkannya kepada guru atau orang dewasa karena berbahaya',
+          'Menyimpannya di dalam tas sekolah'
+        ],
+        answer: 2,
+        explanation: 'Pecahan kaca dan benda tajam berbahaya bagi siswa. Keselamatan selalu utama dan harus melibatkan guru atau orang dewasa.'
+      },
+      {
+        id: 6,
+        topic: 'Pemilahan Sampah (C2)',
+        question: 'Kelompok benda mana yang seluruhnya termasuk sampah organik?',
+        options: [
+          'Daun kering, ranting, dan kulit buah',
+          'Kardus, tutup botol, dan kaleng bersih',
+          'Tisu kotor, botol plastik, dan ranting',
+          'Kertas, sendok plastik, dan daun kering'
+        ],
+        answer: 0,
+        explanation: 'Daun kering, ranting, dan kulit buah berasal dari bahan alam/hayati sehingga termasuk sampah organik.'
+      },
+
+      // 7-9: Pemanfaatan barang bekas
+      {
+        id: 7,
+        topic: 'Pemanfaatan Barang Bekas (C2)',
+        question: 'Kegiatan menggunakan kembali barang bekas tanpa mengolahnya menjadi bahan baru disebut ....',
+        options: ['Reduce', 'Reuse', 'Recycle', 'Replace'],
+        answer: 1,
+        explanation: 'Reuse berarti menggunakan kembali barang bekas yang masih layak pakai, seperti memakai botol bersih sebagai wadah.'
+      },
+      {
+        id: 8,
+        topic: 'Pemanfaatan Barang Bekas (C3)',
+        question: 'Rani menemukan botol plastik bekas yang masih layak. Ia ingin membuat karya seni yang memiliki fungsi. Karya yang paling sesuai adalah ....',
+        options: ['Tempat pensil', 'Sampah baru', 'Benda yang dibuang', 'Bahan makanan'],
+        answer: 0,
+        explanation: 'Botol plastik bersih yang dihias dapat berfungsi sebagai tempat pensil atau pot tanaman kecil yang bermanfaat.'
+      },
+      {
+        id: 9,
+        topic: 'Pemanfaatan Barang Bekas (C3)',
+        question: 'Sisa kardus bekas yang bersih dan tebal paling tepat dimanfaatkan untuk membuat ....',
+        options: ['Diorama atau miniatur rumah', 'Makanan ringan', 'Air minum kemasan', 'Pupuk cair'],
+        answer: 0,
+        explanation: 'Kardus yang kuat dan bersih sangat cocok untuk membuat diorama, miniatur rumah, atau karya konstruksi.'
+      },
+
+      // 10-12: Teknik seni rupa
+      {
+        id: 10,
+        topic: 'Teknik Seni Rupa (C1)',
+        question: 'Teknik membuat karya dengan menempelkan berbagai bahan pada permukaan bidang disebut ....',
+        options: ['Kolase', 'Mengukir', 'Melipat', 'Menganyam'],
+        answer: 0,
+        explanation: 'Kolase adalah teknik seni rupa dengan menempelkan aneka bahan (seperti potongan kertas atau daun kering) pada permukaan bidang.'
+      },
+      {
+        id: 11,
+        topic: 'Teknik Seni Rupa (C2)',
+        question: 'Bahan bekas yang paling sesuai untuk membuat karya kolase kertas adalah ....',
+        options: ['Kertas warna bekas yang bersih', 'Pecahan kaca', 'Baterai bekas', 'Tisu kotor'],
+        answer: 0,
+        explanation: 'Kertas warna bekas yang bersih aman digunakan, mudah dipotong/disobek, dan ditempel dengan rapi.'
+      },
+      {
+        id: 12,
+        topic: 'Teknik Seni Rupa (C2)',
+        question: 'Menyusun kepingan kecil seperti potongan kertas atau biji-bijian aman secara berpola hingga membentuk gambar disebut teknik ....',
+        options: ['Mozaik', 'Menjahit', 'Memahat batu', 'Mencetak'],
+        answer: 0,
+        explanation: 'Mozaik menyusun kepingan-kepingan kecil berpola pada suatu bidang gambar.'
+      },
+
+      // 13-15: Kreativitas dan kepedulian lingkungan
+      {
+        id: 13,
+        topic: 'Kreativitas & Kepedulian Lingkungan (C3)',
+        question: 'Saat menggunting kardus bekas untuk membuat miniatur kendaraan, apa sikap yang sebaiknya dilakukan siswa?',
+        options: [
+          'Bekerja terburu-buru sambil berlari',
+          'Meminta pendampingan guru atau orang tua dan berhati-hati menggunakan alat potong',
+          'Membuang potongan kardus sembarangan di lantai',
+          'Memakai baterai bekas sebagai hiasan'
+        ],
+        answer: 1,
+        explanation: 'Menggunakan alat potong harus hati-hati dan didampingi orang dewasa/guru, serta menjaga kebersihan area kerja.'
+      },
+      {
+        id: 14,
+        topic: 'Kreativitas & Kepedulian Lingkungan (C4)',
+        question: 'Mengapa mengolah barang bekas menjadi karya seni rupa berkaitan erat dengan kepedulian lingkungan?',
+        options: [
+          'Karena membuat sampah bertambah banyak',
+          'Karena membantu mengurangi volume sampah dan menumbuhkan kebiasaan menghargai barang',
+          'Karena menggantikan seluruh aturan kebersihan sekolah',
+          'Karena membuat benda tidak perlu dibersihkan'
+        ],
+        answer: 1,
+        explanation: 'Dengan berkarya dari barang bekas yang aman, kita mengurangi tumpukan sampah dan menumbuhkan rasa peduli pada bumi.'
+      },
+      {
+        id: 15,
+        topic: 'Kreativitas & Kepedulian Lingkungan (C4)',
+        question: 'Jika temanmu merasa karyanya dari kardus dan tutup botol kurang bagus, bagaimana sikap kreatif dan peduli yang sebaiknya kamu tunjukkan?',
+        options: [
+          'Menertawakan hasil karyanya',
+          'Memberi semangat dan saran perbaikan yang sopan agar karyanya makin menarik',
+          'Merusak karyanya karena tidak mirip contoh',
+          'Membuang karyanya ke tempat sampah'
+        ],
+        answer: 1,
+        explanation: 'Sikap saling menghargai dan memberi masukan positif menumbuhkan kreativitas bersama dan semangat berkarya.'
+      }
+    ];
+
+    let currentQuizIdx = 0;
+
+    function renderQuizQuestion() {
+      const q = QUIZ_QUESTIONS[currentQuizIdx];
+      const badge = document.getElementById('quiz-question-badge');
+      const bar = document.getElementById('quiz-progress-bar');
+      const box = document.getElementById('quiz-question-box');
+
+      badge.textContent = `Soal ${currentQuizIdx + 1} / ${QUIZ_QUESTIONS.length}`;
+      bar.style.width = `${Math.round(((currentQuizIdx + 1) / QUIZ_QUESTIONS.length) * 100)}%`;
+
+      const savedChoice = appState.quizAnswers[q.id];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      box.innerHTML = `
+        <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">${q.topic}</span>
+        <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+          ${q.id}. ${q.question}
+        </h3>
+        <div class="space-y-3 pt-2">
+          ${q.options.map((opt, idx) => {
+            const checked = savedChoice === idx;
+            return `
+              <button
+                type="button"
+                onclick="selectQuizOption(${q.id}, ${idx})"
+                class="w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3 btn-playful ${
+                  checked
+                    ? 'border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200'
+                    : 'border-slate-200 bg-white hover:border-sky-400'
+                }"
+              >
+                <span class="w-8 h-8 rounded-xl font-display font-bold flex items-center justify-center shrink-0 ${
+                  checked ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-700'
+                }">
+                  ${letters[idx]}
+                </span>
+                <span class="font-bold text-sm sm:text-base text-slate-800">${opt}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      const prevBtn = document.getElementById('btn-prev-question');
+      const nextBtn = document.getElementById('btn-next-question');
+      const submitBtn = document.getElementById('btn-submit-quiz');
+
+      prevBtn.disabled = currentQuizIdx === 0;
+      if (currentQuizIdx === QUIZ_QUESTIONS.length - 1) {
+        nextBtn.classList.add('hidden');
+        submitBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        submitBtn.classList.add('hidden');
+      }
+    }
+
+    function selectQuizOption(questionId, optionIndex) {
+      appState.quizAnswers[questionId] = optionIndex;
+      saveState();
+      renderQuizQuestion();
+    }
+
+    function prevQuizQuestion() {
+      if (currentQuizIdx > 0) {
+        currentQuizIdx--;
+        renderQuizQuestion();
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuizIdx < QUIZ_QUESTIONS.length - 1) {
+        currentQuizIdx++;
+        renderQuizQuestion();
+      }
+    }
+
+    function finishQuiz() {
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      if (answeredCount < QUIZ_QUESTIONS.length) {
+        showToast(`Masih ada ${QUIZ_QUESTIONS.length - answeredCount} soal yang belum dijawab!`, 'error');
+        return;
+      }
+
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(q => {
+        if (appState.quizAnswers[q.id] === q.answer) correctCount++;
+      });
+
+      const total = QUIZ_QUESTIONS.length;
+      const wrongCount = total - correctCount;
+      const score = Math.round((correctCount / total) * 100);
+
+      let rank = 'KEEP PRACTICING!';
+      if (score >= 90) rank = 'ART MASTER!';
+      else if (score >= 80) rank = 'CREATIVE ARTIST!';
+      else if (score >= 70) rank = 'JUNIOR ARTIST!';
+
+      if (appState.bestQuizScore === null || score > appState.bestQuizScore) {
+        appState.bestQuizScore = score;
+      }
+      addPoints(correctCount * 10, `Menyelesaikan ARTSYCLE Quiz (${correctCount}/${total} benar)`);
+
+      document.getElementById('quiz-result-section').classList.remove('hidden');
+      document.getElementById('quiz-rank-title').textContent = rank;
+      document.getElementById('quiz-final-score').textContent = `${score}`;
+      document.getElementById('quiz-stats-text').textContent = `Benar: ${correctCount} | Salah: ${wrongCount} | Persentase: ${score}%`;
+
+      const certBox = document.getElementById('quiz-certificate-box');
+      const certBtn = document.getElementById('btn-print-cert');
+      if (score >= 80) {
+        certBox.classList.remove('hidden');
+        certBtn.classList.remove('hidden');
+        const sName = (appState.studentName && appState.studentName.trim()) || 'Seniman Cilik ARTSYCLE';
+        document.getElementById('cert-student-name').textContent = sName;
+        document.getElementById('cert-score-line').textContent = `Nilai Akhir: ${score} • Predikat: ${rank}`;
+      } else {
+        certBox.classList.add('hidden');
+        certBtn.classList.add('hidden');
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const reviewList = document.getElementById('quiz-review-list');
+      reviewList.innerHTML = QUIZ_QUESTIONS.map(q => {
+        const userAns = appState.quizAnswers[q.id];
+        const isRight = userAns === q.answer;
+        return `
+          <div class="p-4 rounded-2xl border-2 ${isRight ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/50'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display font-bold text-sm text-slate-900">Soal ${q.id}: ${q.question}</span>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${isRight ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'}">
+                ${isRight ? '✓ Benar' : '✕ Salah'}
+              </span>
+            </div>
+            <p class="text-xs font-bold mt-1.5 text-slate-700">
+              Jawabanmu: <span class="${isRight ? 'text-emerald-700' : 'text-rose-700'}">${letters[userAns]}. ${q.options[userAns]}</span>
+              ${!isRight ? ` • Kunci: <span class="text-emerald-700">${letters[q.answer]}. ${q.options[q.answer]}</span>` : ''}
+            </p>
+            <p class="text-xs text-slate-600 mt-1">${q.explanation}</p>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('quiz-result-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function retryQuiz() {
+      appState.quizAnswers = {};
+      currentQuizIdx = 0;
+      saveState();
+      document.getElementById('quiz-result-section').classList.add('hidden');
+      renderQuizQuestion();
+      showToast('Kuis siap diulang dari soal pertama!', 'info');
+    }
+
+    /* ===================================================================
+       9. CREATIVE MISSION (MISI RAHASIA PENYELAMAT BUMI!)
+       =================================================================== */
+    function renderMissionUI() {
+      const container = document.getElementById('mission-items-container');
+      const items = appState.missionData.items || DEFAULT_STATE.missionData.items;
+
+      container.innerHTML = [0, 1, 2].map(idx => {
+        const it = items[idx] || { name: '', type: 'Anorganik', safe: 'Aman (Bersih & Kering)', idea: '' };
+        return `
+          <div class="p-4 rounded-2xl bg-creamArt border-2 border-amber-200 space-y-2.5">
+            <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Benda Bekas #${idx + 1}</span>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600">Nama Benda</label>
+              <input type="text" id="m-name-${idx}" value="${it.name || ''}" oninput="syncMissionField(${idx}, 'name', this.value)" placeholder="Contoh: Botol air mineral" class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600">Jenis Bahan</label>
+              <select id="m-type-${idx}" onchange="syncMissionField(${idx}, 'type', this.value)" class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold">
+                <option value="Organik" ${it.type === 'Organik' ? 'selected' : ''}>Organik</option>
+                <option value="Anorganik" ${it.type === 'Anorganik' ? 'selected' : ''}>Anorganik</option>
+                <option value="Residu" ${it.type === 'Residu' ? 'selected' : ''}>Residu</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600">Keamanan Bahan</label>
+              <select id="m-safe-${idx}" onchange="syncMissionField(${idx}, 'safe', this.value)" class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold">
+                <option value="Aman (Bersih & Kering)" ${it.safe === 'Aman (Bersih & Kering)' ? 'selected' : ''}>Aman (Bersih &amp; Kering)</option>
+                <option value="Perlu Dicuci/Dikeringkan Dulu" ${it.safe === 'Perlu Dicuci/Dikeringkan Dulu' ? 'selected' : ''}>Perlu Dicuci/Dikeringkan Dulu</option>
+                <option value="Tidak Aman / Hindari" ${it.safe === 'Tidak Aman / Hindari' ? 'selected' : ''}>Tidak Aman / Hindari</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600">Ide Karya Seni</label>
+              <input type="text" id="m-idea-${idx}" value="${it.idea || ''}" oninput="syncMissionField(${idx}, 'idea', this.value)" placeholder="Contoh: Pot gantung mini" class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold" />
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('mission-sketch').value = appState.missionData.sketch || '';
+      document.getElementById('mission-reason').value = appState.missionData.reason || '';
+
+      const checks = appState.missionData.checks || [false, false, false];
+      document.getElementById('chk-mission-1').checked = !!checks[0];
+      document.getElementById('chk-mission-2').checked = !!checks[1];
+      document.getElementById('chk-mission-3').checked = !!checks[2];
+      updateMissionBadge();
+    }
+
+    function syncMissionField(idx, field, val) {
+      if (!appState.missionData.items[idx]) {
+        appState.missionData.items[idx] = { name: '', type: 'Anorganik', safe: 'Aman (Bersih & Kering)', idea: '' };
+      }
+      appState.missionData.items[idx][field] = val;
+      updateMissionBadge();
+    }
+
+    function updateMissionChecklist() {
+      appState.missionData.checks = [
+        document.getElementById('chk-mission-1').checked,
+        document.getElementById('chk-mission-2').checked,
+        document.getElementById('chk-mission-3').checked
+      ];
+      saveState();
+    }
+
+    function updateMissionBadge() {
+      const filled = (appState.missionData.items || []).filter(i => i.name && i.name.trim().length > 0).length;
+      const badge = document.getElementById('mission-status-badge');
+      if (badge) badge.textContent = `${filled} / 3 Benda Lengkap`;
+    }
+
+    function saveMissionData() {
+      appState.missionData.sketch = document.getElementById('mission-sketch').value.trim();
+      appState.missionData.reason = document.getElementById('mission-reason').value.trim();
+      updateMissionChecklist();
+
+      const filledCount = (appState.missionData.items || []).filter(i => i.name && i.name.trim().length > 0).length;
+      saveState();
+      updateMissionBadge();
+
+      if (filledCount === 3 && !appState.bonusAwarded.missionComplete) {
+        appState.bonusAwarded.missionComplete = true;
+        saveState();
+        addPoints(30, 'Menyelesaikan Misi Rahasia Penyelamat Bumi!');
+      } else {
+        showToast('Catatan Misi Rahasia berhasil disimpan!', 'success');
+      }
+    }
+
+    /* ===================================================================
+       10. MY REFLECTION (APA YANG AKU PELAJARI HARI INI?)
+       =================================================================== */
+    function populateReflectionUI() {
+      const r = appState.reflectionData || {};
+      document.getElementById('ref-q1').value = r.q1 || '';
+      document.getElementById('ref-q2').value = r.q2 || '';
+      document.getElementById('ref-q3').value = r.q3 || '';
+      document.getElementById('ref-q4').value = r.q4 || '';
+      document.getElementById('ref-q5').value = r.q5 || '';
+
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        if (btn.dataset.mood === r.mood) {
+          btn.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-2', 'ring-emerald-200');
+        } else {
+          btn.classList.remove('border-emerald-500', 'bg-emerald-50', 'ring-2', 'ring-emerald-200');
+        }
+      });
+
+      const banner = document.getElementById('reflection-saved-banner');
+      if (r.mood || r.q1) {
+        banner.classList.remove('hidden');
+        banner.textContent = `✅ Refleksi tersimpan • Perasaan hari ini: ${r.mood || 'Belum dipilih'}`;
+      }
+    }
+
+    function selectMood(btnEl) {
+      appState.reflectionData.mood = btnEl.dataset.mood;
+      saveState();
+      populateReflectionUI();
+    }
+
+    function saveReflection(e) {
+      e.preventDefault();
+      appState.reflectionData = {
+        mood: appState.reflectionData.mood || '😊 Menyenangkan',
+        q1: document.getElementById('ref-q1').value.trim(),
+        q2: document.getElementById('ref-q2').value.trim(),
+        q3: document.getElementById('ref-q3').value.trim(),
+        q4: document.getElementById('ref-q4').value.trim(),
+        q5: document.getElementById('ref-q5').value.trim()
+      };
+      saveState();
+      populateReflectionUI();
+
+      if (!appState.bonusAwarded.reflectionComplete) {
+        appState.bonusAwarded.reflectionComplete = true;
+        saveState();
+        addPoints(20, 'Menulis jurnal refleksi belajar!');
+      } else {
+        showToast('Jurnal refleksimu berhasil disimpan!', 'success');
+      }
+    }
+
+    /* ===================================================================
+       11. INITIALIZATION ON WINDOW LOAD
+       =================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      refreshDashboardUI();
+      initSortGame();
+      initGallery();
+      populateProjectFormFromState();
+      renderQuizQuestion();
+      renderMissionUI();
+      populateReflectionUI();
+    });
+  </script>
+</body>
+</html>
