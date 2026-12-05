@@ -159,52 +159,71 @@
     /* =====================================================================
        LANDING ARTCYCLE — poster asli dipakai utuh + hotspot transparan
        ===================================================================== */
+    /* Landing = poster UTUH, SELALU muat satu layar (tanpa scroll sama sekali).
+       Poster portrait di layar landscape: TINGGI jadi penentu ukuran, lalu sisa
+       ruang kiri-kanan diisi backdrop buram lembut dari poster itu sendiri. */
     .ac-landing {
-      background-color: #FBF7EE;
-      /* Sapuan cat air halus: mengisi margin kiri/kanan di desktop supaya
-         poster tidak terlihat mengambang di ruang kosong. */
-      background-image:
-        radial-gradient(ellipse 34% 42% at 6% 12%, rgba(46, 139, 58, 0.16) 0%, transparent 60%),
-        radial-gradient(ellipse 30% 38% at 95% 10%, rgba(247, 201, 72, 0.26) 0%, transparent 58%),
-        radial-gradient(ellipse 36% 40% at 4% 82%, rgba(247, 201, 72, 0.18) 0%, transparent 60%),
-        radial-gradient(ellipse 32% 34% at 97% 88%, rgba(46, 139, 58, 0.14) 0%, transparent 58%),
-        radial-gradient(ellipse 22% 18% at 50% 50%, rgba(255, 255, 255, 0.5) 0%, transparent 70%);
-      background-repeat: no-repeat;
-      /* padding vertikal cukup supaya sudut poster tidak menempel tepi layar */
-      padding: clamp(1.25rem, 4vh, 3.5rem) clamp(0.75rem, 3vw, 2rem);
-      min-height: 100dvh;
+      position: relative;
+      height: 100dvh;
+      height: 100svh;
+      max-height: 100dvh;
+      overflow: hidden;
       display: flex;
+      align-items: center;
       justify-content: center;
+      padding: clamp(0.25rem, 0.9vh, 0.75rem) clamp(0.4rem, 1.4vw, 1rem);
+      background-color: #F3EEDD;
     }
 
-    /* Pembungkus poster: rasio asli 736 x 1600 (0.46) dijaga ketat supaya
-       posisi persen hotspot selalu jatuh tepat di atas tombol pada gambar. */
-    /* Poster portrait: LEBAR jadi penentu supaya ukurannya wajar di semua layar.
-       Poster portrait memang lebih tinggi dari layar laptop — scroll vertikal itu
-       normal, bukan bug. Yang penting tidak sempit & tidak ada margin aneh. */
+    /* Backdrop: poster yang sama, diburamkan halus, memenuhi seluruh layar */
+    .ac-landing::before {
+      content: '';
+      position: absolute;
+      inset: -10%;
+      z-index: 0;
+      background-image: url('assets/img/poster-736.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(46px) saturate(0.85) brightness(1.12);
+      opacity: 0.30;
+      pointer-events: none;
+    }
+    /* Selimut krem: meredam backdrop supaya tidak ramai */
+    .ac-landing::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(180deg, rgba(251, 247, 238, 0.45) 0%, rgba(251, 247, 238, 0.68) 100%);
+      pointer-events: none;
+    }
+
+    /* Pembungkus poster: rasio asli 736 x 1600 dijaga ketat supaya posisi
+       persen hotspot selalu jatuh tepat di atas tombol pada gambar. */
     .ac-poster-wrap {
       position: relative;
-      margin: 0 auto;
+      z-index: 1;
+      height: 100%;
+      width: auto;
+      max-width: 100%;
       aspect-ratio: 736 / 1600;
       overflow: hidden;
       display: block;
-      border-radius: 1.25rem;
-      box-shadow: 0 22px 60px -26px rgba(31, 107, 58, 0.5), 0 3px 12px -5px rgba(31, 107, 58, 0.2);
+      border-radius: clamp(0.6rem, 1.2vh, 1rem);
+      box-shadow:
+        0 24px 64px -30px rgba(31, 107, 58, 0.65),
+        0 3px 12px -5px rgba(31, 107, 58, 0.22);
       background: #FBF7EE;
-      width: min(100%, 34rem);
-      height: auto;
     }
-    @media (min-width: 768px)  { .ac-poster-wrap { width: min(100%, 38rem); } }
-    @media (min-width: 1200px) { .ac-poster-wrap { width: min(100%, 42rem); } }
-    @media (min-width: 1600px) { .ac-poster-wrap { width: min(100%, 46rem); } }
-    @media (max-width: 767px) {
+    /* Kalau layar lebih sempit dari rasio poster (HP sangat sempit):
+       lebar jadi penentu, tinggi mengikuti rasio. */
+    @media (max-aspect-ratio: 46/100) {
       .ac-poster-wrap {
+        height: auto;
         width: 100%;
-        max-width: none;
-        border-radius: 0;
-        box-shadow: none;
       }
     }
+
     .ac-poster {
       display: block;
       width: 100%;
