@@ -161,30 +161,48 @@
        ===================================================================== */
     .ac-landing {
       background-color: #FBF7EE;
-      padding: 0;
+      /* Sapuan cat air halus: mengisi margin kiri/kanan di desktop supaya
+         poster tidak terlihat mengambang di ruang kosong. */
+      background-image:
+        radial-gradient(ellipse 34% 42% at 6% 12%, rgba(46, 139, 58, 0.16) 0%, transparent 60%),
+        radial-gradient(ellipse 30% 38% at 95% 10%, rgba(247, 201, 72, 0.26) 0%, transparent 58%),
+        radial-gradient(ellipse 36% 40% at 4% 82%, rgba(247, 201, 72, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 32% 34% at 97% 88%, rgba(46, 139, 58, 0.14) 0%, transparent 58%),
+        radial-gradient(ellipse 22% 18% at 50% 50%, rgba(255, 255, 255, 0.5) 0%, transparent 70%);
+      background-repeat: no-repeat;
+      /* padding vertikal cukup supaya sudut poster tidak menempel tepi layar */
+      padding: clamp(1.25rem, 4vh, 3.5rem) clamp(0.75rem, 3vw, 2rem);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
     }
 
     /* Pembungkus poster: rasio asli 736 x 1600 (0.46) dijaga ketat supaya
        posisi persen hotspot selalu jatuh tepat di atas tombol pada gambar. */
+    /* Poster portrait: LEBAR jadi penentu supaya ukurannya wajar di semua layar.
+       Poster portrait memang lebih tinggi dari layar laptop — scroll vertikal itu
+       normal, bukan bug. Yang penting tidak sempit & tidak ada margin aneh. */
     .ac-poster-wrap {
       position: relative;
-      /* Desktop: tinggi dibatasi viewport supaya SELURUH poster (termasuk
-         tombol MULAI di bawah) terlihat tanpa scroll, rasio 736:1600 dijaga. */
-      height: min(100dvh, 60rem);
-      width: auto;
-      max-width: 100%;
       margin: 0 auto;
       aspect-ratio: 736 / 1600;
       overflow: hidden;
       display: block;
+      border-radius: 1.25rem;
+      box-shadow: 0 22px 60px -26px rgba(31, 107, 58, 0.5), 0 3px 12px -5px rgba(31, 107, 58, 0.2);
+      background: #FBF7EE;
+      width: min(100%, 34rem);
+      height: auto;
     }
-    /* HP / tablet tegak: poster selebar layar supaya teks tetap terbaca,
-       tinggi mengikuti rasio (boleh sedikit scroll ke bawah). */
+    @media (min-width: 768px)  { .ac-poster-wrap { width: min(100%, 38rem); } }
+    @media (min-width: 1200px) { .ac-poster-wrap { width: min(100%, 42rem); } }
+    @media (min-width: 1600px) { .ac-poster-wrap { width: min(100%, 46rem); } }
     @media (max-width: 767px) {
       .ac-poster-wrap {
-        height: auto;
         width: 100%;
-        max-width: 34rem;
+        max-width: none;
+        border-radius: 0;
+        box-shadow: none;
       }
     }
     .ac-poster {
@@ -210,16 +228,67 @@
     }
     .ac-hot:hover,
     .ac-hot:focus-visible {
-      background-color: rgba(255, 255, 255, 0.16);
-      box-shadow: 0 0 0 3px rgba(247, 201, 72, 0.75), 0 0 26px rgba(247, 201, 72, 0.45);
+      background-color: rgba(255, 255, 255, 0.26);
+      box-shadow:
+        0 0 0 3px rgba(31, 107, 58, 0.85),
+        0 0 0 6px rgba(247, 201, 72, 0.55),
+        0 10px 26px -8px rgba(31, 107, 58, 0.5);
       outline: none;
     }
-    /* Saat ditekan / disentuh: terasa "turun" sedikit, ring hijau lembut */
+    /* Saat ditekan / disentuh: terasa "turun" sedikit, ring hijau + kuning */
     .ac-hot:active {
       transform: scale(0.97);
-      background-color: rgba(255, 255, 255, 0.30);
-      box-shadow: 0 0 0 4px rgba(31, 107, 58, 0.35);
+      background-color: rgba(247, 201, 72, 0.34);
+      box-shadow:
+        0 0 0 3px rgba(31, 107, 58, 0.95),
+        0 0 22px rgba(247, 201, 72, 0.6);
       transition-duration: 90ms;
+    }
+
+    /* Label kecil saat hover: memperjelas area yang bisa diklik */
+    @media (hover: hover) and (min-width: 768px) {
+      .ac-hot[data-label]::after {
+        content: attr(data-label);
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% + 6px);
+        transform: translateX(-50%) translateY(4px);
+        background: rgba(31, 107, 58, 0.95);
+        color: #FFF9E6;
+        font-family: 'Nunito', sans-serif;
+        font-weight: 800;
+        font-size: 0.68rem;
+        letter-spacing: 0.03em;
+        padding: 0.22rem 0.6rem;
+        border-radius: 9999px;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 160ms ease-out, transform 160ms ease-out;
+        box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.6);
+      }
+      .ac-hot-card[data-label]::after { bottom: calc(100% + 4px); font-size: 0.64rem; }
+      .ac-hot[data-label]:hover::after,
+      .ac-hot[data-label]:focus-visible::after {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    /* Kartu ikon modul: penanda sorot lebih jelas (dulu cuma ring tipis) */
+    .ac-hot-card {
+      outline: 2px dashed transparent;
+      outline-offset: -2px;
+      transition: background-color 180ms ease-out, box-shadow 180ms ease-out,
+                  outline-color 180ms ease-out;
+    }
+    .ac-hot-card:hover,
+    .ac-hot-card:focus-visible {
+      background-color: rgba(255, 253, 247, 0.34);
+      outline-color: rgba(31, 107, 58, 0.6);
+      box-shadow:
+        0 0 0 2px rgba(31, 107, 58, 0.6),
+        0 12px 26px -10px rgba(31, 107, 58, 0.55);
     }
 
     /* Ripple lembut dari titik klik (mouse & sentuhan) */
@@ -538,27 +607,33 @@
 
         <!-- Hotspot: MULAI BERKREASI (tombol hijau pada poster) -->
         <button type="button" class="ac-hot ac-hot-start"
+                data-label="Mulai Berkreasi"
                 onpointerdown="acRipple(event, this)"
                 onclick="navigateTo('dashboard')"
                 aria-label="Mulai Berkreasi"></button>
 
         <!-- Hotspot: TENTANG ARTCYCLE (tombol putih border kuning) -->
         <button type="button" class="ac-hot ac-hot-about"
+                data-label="Tentang ARTCYCLE"
                 onpointerdown="acRipple(event, this)"
                 onclick="openAboutModal()"
                 aria-label="Tentang ARTCYCLE"></button>
 
         <!-- Hotspot: empat kartu modul -->
         <button type="button" class="ac-hot ac-hot-card ac-hot-c1"
+                data-label="Kenali Sampah"
                 onpointerdown="acRipple(event, this)"
                 onclick="navigateTo('knowWaste')" aria-label="Kenali Sampah"></button>
         <button type="button" class="ac-hot ac-hot-card ac-hot-c2"
+                data-label="Ide Kreatif"
                 onpointerdown="acRipple(event, this)"
                 onclick="navigateTo('createArt')" aria-label="Ide Kreatif"></button>
         <button type="button" class="ac-hot ac-hot-card ac-hot-c3"
+                data-label="Langkah Berkarya"
                 onpointerdown="acRipple(event, this)"
                 onclick="navigateTo('createArt')" aria-label="Langkah Berkarya"></button>
         <button type="button" class="ac-hot ac-hot-card ac-hot-c4"
+                data-label="Galeri Karya"
                 onpointerdown="acRipple(event, this)"
                 onclick="navigateTo('gallery')" aria-label="Galeri Karya"></button>
       </div>
