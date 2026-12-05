@@ -140,240 +140,6 @@
     ::-webkit-scrollbar-track { background: #FEF3C7; }
     ::-webkit-scrollbar-thumb { background: #10B981; border-radius: 9999px; }
 
-    /* =====================================================================
-       LANDING HERO "RESIK" (full-viewport watercolor hero)
-       Ilustrasi dipakai utuh sebagai background; tombol MULAI & teks RESIK
-       sudah menyatu di dalam gambar, jadi overlay di sini transparan dan
-       diposisikan dalam persen terhadap kotak gambar (aspect-ratio tetap).
-       ===================================================================== */
-    #view-landing {
-      padding: 0;
-    }
-
-    .resik-hero {
-      position: relative;
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      min-height: 320px;
-      min-height: min(420px, 100dvh);
-      overflow: hidden;
-      /* Palet resmi RESIK: langit #87CEEB → rumput #7CB342, dipakai sebagai
-         warna dasar supaya hero tidak pernah putih saat gambar masih load. */
-      background-color: #87CEEB;
-      background-image:
-        linear-gradient(180deg, #9AD9F2 0%, #87CEEB 46%, #A8DDB0 62%, #7CB342 100%);
-      background-position: center;
-      background-size: cover;
-      isolation: isolate;
-    }
-
-    /* Backdrop lembut untuk layar yang rasionya jauh dari 16:9 (HP tegak,
-       HP landscape pendek). Memakai file gambar yang sama sehingga tidak ada
-       download tambahan (browser cache), hanya diblur agar hero tetap penuh
-       tanpa memotong teks RESIK / tombol MULAI. Disembunyikan secara default. */
-    .resik-hero::before {
-      content: '';
-      position: absolute;
-      inset: -8%;
-      z-index: 0;
-      display: none;
-      background-image: url('assets/img/resik-hero-1280.jpg');
-      background-size: cover;
-      background-position: center;
-      filter: blur(30px) saturate(1.05) brightness(0.98);
-      pointer-events: none;
-    }
-
-    /* Kotak gambar: rasio asli 2560 x 1439 (1.77901) supaya persen overlay
-       selalu jatuh tepat di atas tombol MULAI yang tercetak di gambar. */
-    .resik-hero-art {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: max(100%, calc(100vh * 1.77901));
-      width: max(100%, calc(100dvh * 1.77901));
-      aspect-ratio: 2560 / 1439;
-      max-width: none;
-      z-index: 1;
-    }
-
-    .resik-hero-img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      /* jangan pernah dianimasikan: gambar hero tidak boleh bergoyang */
-    }
-
-    /* Overlay transparan di atas tombol MULAI pada gambar.
-       Posisi diukur dari gambar asli 2560x1439: kapsul tombol berada di
-       x 45,78%–70,36% dan y 81,65%–92,77%. Diberi sedikit bleed. */
-    .resik-start-btn {
-      position: absolute;
-      left: 45.2%;
-      top: 81.2%;
-      width: 25.6%;
-      height: 12%;
-      z-index: 3;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      border-radius: 9999px;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      transition: box-shadow 200ms ease-out, transform 200ms ease-out, background-color 200ms ease-out;
-    }
-    /* Perluas area sentuh di layar kecil tanpa menggeser posisi visual */
-    .resik-start-btn::after {
-      content: '';
-      position: absolute;
-      inset: -10px -6px;
-      border-radius: 9999px;
-    }
-    @media (max-width: 640px) {
-      .resik-start-btn::after {
-        inset: -16px -8px;
-      }
-    }
-    .resik-start-btn:hover,
-    .resik-start-btn:focus-visible {
-      transform: scale(1.03);
-      background-color: rgba(255, 193, 7, 0.10);
-      box-shadow:
-        0 0 0 3px rgba(255, 193, 7, 0.55),
-        0 0 34px rgba(255, 193, 7, 0.55),
-        0 10px 26px -8px rgba(93, 64, 55, 0.45);
-      outline: none;
-    }
-    .resik-start-btn:active {
-      transform: scale(0.98);
-      box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.45), 0 0 18px rgba(255, 193, 7, 0.4);
-    }
-    .resik-start-btn:focus-visible {
-      outline: 2px solid #FFC107;
-      outline-offset: 4px;
-    }
-
-    /* Tautan kecil Tentang ARTSYCLE */
-    .resik-about-link {
-      position: absolute;
-      right: clamp(0.9rem, 2.2vw, 2.25rem);
-      bottom: clamp(0.75rem, 2vh, 1.5rem);
-      z-index: 4;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.4rem 0.85rem;
-      border: 0;
-      border-radius: 9999px;
-      background: rgba(30, 41, 59, 0.16);
-      color: rgba(255, 255, 255, 0.92);
-      font-family: 'Nunito', sans-serif;
-      font-weight: 800;
-      font-size: clamp(0.62rem, 1.05vw + 0.45rem, 0.8rem);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-shadow: 0 1px 3px rgba(30, 41, 59, 0.55);
-      -webkit-backdrop-filter: blur(2px);
-      backdrop-filter: blur(2px);
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      transition: transform 190ms ease-out, box-shadow 190ms ease-out,
-                  background-color 190ms ease-out, color 190ms ease-out;
-    }
-    .resik-about-link:hover,
-    .resik-about-link:focus-visible {
-      transform: translateY(-2px);
-      background: rgba(93, 64, 55, 0.42);
-      color: #FFF3C4;
-      box-shadow: 0 8px 20px -6px rgba(30, 41, 59, 0.55);
-      outline: none;
-    }
-    .resik-about-link:active {
-      transform: translateY(0) scale(0.98);
-    }
-    .resik-about-link:focus-visible {
-      outline: 2px solid #FFC107;
-      outline-offset: 3px;
-    }
-
-    /* Scrim tipis di bawah supaya tautan tetap terbaca di atas rumput.
-       Sengaja sangat ringan & hanya di area bawah (pointer-events: none). */
-    .resik-hero::after {
-      content: '';
-      position: absolute;
-      inset: auto 0 0 0;
-      height: 9%;
-      background: linear-gradient(180deg, rgba(30, 41, 59, 0) 0%, rgba(30, 41, 59, 0.10) 100%);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    /* ---- Responsif -----------------------------------------------------
-       Aturan dasar di atas = mode "cover" (memenuhi layar) dengan kotak
-       gambar yang dijaga rasio aslinya, jadi posisi persen overlay selalu
-       tepat. Untuk rasio layar ekstrem, gambar ditampilkan utuh (contain)
-       supaya teks RESIK & tombol MULAI tidak pernah terpotong; sisa ruang
-       memakai gradient palet (bukan gambar kedua).
-       ------------------------------------------------------------------ */
-
-    /* Portrait & layar persegi (HP tegak, iPad tegak): gambar ditampilkan
-       utuh selebar layar (contain) supaya teks RESIK & tombol MULAI tidak
-       terpotong; sisa tinggi diisi backdrop blur. */
-    @media (max-aspect-ratio: 6 / 5) {
-      .resik-hero::before {
-        display: block;
-      }
-      .resik-hero-art {
-        width: 100%;
-        min-width: 0;
-        height: auto;
-      }
-    }
-
-    /* HP landscape pendek: contain per tinggi */
-    @media (max-height: 500px) and (orientation: landscape) {
-      .resik-hero::before {
-        display: block;
-      }
-      .resik-hero-art {
-        width: auto;
-        height: 100%;
-        min-width: 0;
-      }
-    }
-
-    /* Ultra-wide (mis. 2560x1080): kalau gambar di-cover, crop vertikal
-       memotong tombol MULAI di gambar. Jadi contain per tinggi + backdrop. */
-    @media (min-aspect-ratio: 19 / 10) {
-      .resik-hero::before {
-        display: block;
-      }
-      .resik-hero-art {
-        width: auto;
-        height: 100%;
-        min-width: 0;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .resik-start-btn,
-      .resik-about-link {
-        transition: box-shadow 160ms ease-out, background-color 160ms ease-out, color 160ms ease-out;
-      }
-      .resik-start-btn:hover,
-      .resik-start-btn:focus-visible,
-      .resik-start-btn:active,
-      .resik-about-link:hover,
-      .resik-about-link:focus-visible,
-      .resik-about-link:active {
-        transform: none;
-      }
-    }
-
     /* Print mode styling for Certificate & Project Plan */
     @media print {
       body {
@@ -387,6 +153,305 @@
         box-shadow: none !important;
         border: 3px solid #10B981 !important;
         page-break-inside: avoid;
+      }
+    }
+
+    /* =====================================================================
+       LANDING ARTCYCLE (Bu Ida) — dipakai hanya di #view-landing
+       ===================================================================== */
+    .ac-landing {
+      position: relative;
+      overflow: hidden;
+      background-color: #FBF7EE;
+      background-image:
+        radial-gradient(ellipse 70% 42% at 12% 6%, rgba(46, 139, 58, 0.10) 0%, transparent 62%),
+        radial-gradient(ellipse 60% 38% at 92% 12%, rgba(247, 201, 72, 0.16) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 40% at 50% 96%, rgba(46, 139, 58, 0.10) 0%, transparent 66%);
+      padding: clamp(0.9rem, 2.4vw, 2rem) clamp(0.85rem, 3vw, 2.5rem) clamp(2.4rem, 5vw, 4rem);
+    }
+
+    .ac-wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 62rem;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(0.85rem, 2vw, 1.5rem);
+    }
+
+    /* --- 1. Pill identitas ------------------------------------------------ */
+    .ac-pill {
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.42rem 0.3rem 0.62rem;
+      background: #FFFFFF;
+      border: 2px solid #CFE7CF;
+      border-radius: 9999px;
+      box-shadow: 0 2px 10px -4px rgba(31, 107, 58, 0.3);
+      max-width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .ac-pill-ico { font-size: clamp(0.8rem, 1.6vw, 1rem); line-height: 1; }
+    .ac-pill-txt {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      color: #1F6B3A;
+      letter-spacing: 0.07em;
+      font-size: clamp(0.66rem, 1.5vw, 0.86rem);
+    }
+    .ac-pill-tag {
+      background: #F7C948;
+      color: #3D2B00;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: clamp(0.5rem, 1.2vw, 0.66rem);
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+
+    /* --- 2. Hero --------------------------------------------------------- */
+    .ac-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      align-items: center;
+      gap: clamp(0.5rem, 2vw, 1.5rem);
+    }
+    .ac-hero-left {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .ac-ida {
+      display: block;
+      width: 100%;
+      max-width: 19rem;
+      height: auto;
+    }
+    .ac-ida-tag {
+      position: absolute;
+      left: 4%;
+      bottom: 6%;
+      background: #FFF9E6;
+      color: #1F6B3A;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.6rem, 1.3vw, 0.82rem);
+      padding: 0.22rem 0.7rem;
+      border-radius: 0.55rem;
+      border: 2px solid #F7C948;
+      box-shadow: 0 4px 10px -5px rgba(31, 107, 58, 0.5);
+      transform: rotate(-3deg);
+      white-space: nowrap;
+    }
+    .ac-hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: clamp(0.25rem, 0.8vw, 0.6rem);
+      min-width: 0;
+    }
+    .ac-logo {
+      display: block;
+      width: clamp(3.1rem, 8vw, 4.6rem);
+      height: auto;
+      margin-bottom: 0.1rem;
+    }
+    .ac-title {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 0.94;
+      font-size: clamp(2rem, 8.4vw, 4.1rem);
+      margin: 0;
+      text-shadow: 0 3px 0 rgba(31, 107, 58, 0.10);
+      word-break: break-word;
+    }
+    .ac-art { color: #2E8B3A; }
+    .ac-cycle { color: #F26B21; }
+    .ac-slogan {
+      display: inline-block;
+      margin: 0;
+      background: #1F6B3A;
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: clamp(0.62rem, 1.9vw, 0.98rem);
+      padding: 0.3rem 0.85rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 6px 14px -8px rgba(31, 107, 58, 0.7);
+    }
+
+    /* --- 3. Meja karya --------------------------------------------------- */
+    .ac-meja {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 1rem;
+      margin-top: clamp(-0.4rem, -0.6vw, 0rem);
+    }
+
+    /* --- 4. Kartu info --------------------------------------------------- */
+    .ac-info {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(0.6rem, 1.6vw, 1rem);
+      background: #FFFFFF;
+      border: 2px solid #DCEBDC;
+      border-radius: 1.1rem;
+      padding: clamp(0.85rem, 2.2vw, 1.5rem);
+      box-shadow: 0 10px 26px -18px rgba(31, 107, 58, 0.6);
+    }
+    .ac-info-ico { font-size: clamp(1.3rem, 3.2vw, 1.9rem); line-height: 1.1; flex: none; }
+    .ac-info-h {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      color: #1F6B3A;
+      font-size: clamp(0.95rem, 2.6vw, 1.3rem);
+      line-height: 1.25;
+      margin: 0 0 0.3rem;
+    }
+    .ac-info-p {
+      color: #4B5B52;
+      font-size: clamp(0.75rem, 1.7vw, 0.92rem);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* --- 5. Empat modul -------------------------------------------------- */
+    .ac-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(0.5rem, 1.4vw, 0.9rem);
+    }
+    .ac-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: clamp(0.6rem, 1.8vw, 1.1rem) 0.4rem;
+      background: #E6F4E6;
+      border: 2px solid #CFE7CF;
+      border-radius: 0.95rem;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out, background-color 200ms ease-out;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ac-card:hover,
+    .ac-card:focus-visible {
+      transform: translateY(-4px);
+      background: #FFFFFF;
+      border-color: #F7C948;
+      box-shadow: 0 12px 24px -10px rgba(31, 107, 58, 0.45);
+      outline: none;
+    }
+    .ac-card:active { transform: translateY(-1px) scale(0.98); }
+    .ac-ico {
+      font-size: clamp(1.15rem, 3.4vw, 1.7rem);
+      line-height: 1;
+      transition: transform 200ms ease-out;
+    }
+    .ac-card:hover .ac-ico,
+    .ac-card:focus-visible .ac-ico { transform: scale(1.08); }
+    .ac-card-t {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      color: #1F6B3A;
+      font-size: clamp(0.62rem, 1.6vw, 0.85rem);
+      line-height: 1.2;
+    }
+
+    /* --- 6+7. Tombol aksi ------------------------------------------------ */
+    .ac-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.5rem, 1.2vw, 0.75rem);
+      margin-top: clamp(0.15rem, 0.6vw, 0.4rem);
+    }
+    .ac-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      max-width: 25rem;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.85rem, 2.2vw, 1.1rem);
+      letter-spacing: 0.03em;
+      padding: clamp(0.7rem, 1.8vw, 0.95rem) 1.5rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: transform 200ms ease-out, box-shadow 200ms ease-out, background-color 200ms ease-out, border-color 200ms ease-out;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ac-btn-main {
+      background: linear-gradient(180deg, #2E8B3A 0%, #1F6B3A 100%);
+      color: #FFFFFF;
+      border: 0;
+      box-shadow: 0 10px 22px -12px rgba(31, 107, 58, 0.9);
+    }
+    .ac-btn-alt {
+      background: #FFFFFF;
+      color: #1F6B3A;
+      border: 2px solid #F7C948;
+      box-shadow: 0 6px 16px -12px rgba(31, 107, 58, 0.7);
+    }
+
+    /* Hover & tekan: satu aturan untuk semua tombol (sesuai spesifikasi) */
+    .ac-btn:hover,
+    .ac-btn:focus-visible {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 24px -8px rgba(31, 107, 58, 0.55);
+      outline: none;
+    }
+    .ac-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+    .ac-btn-alt:hover,
+    .ac-btn-alt:focus-visible {
+      background: #FFF9E6;
+      border-color: #E9B62F;
+    }
+
+    /* --- 8. Gelombang bawah ---------------------------------------------- */
+    .ac-wave {
+      position: absolute;
+      inset: auto 0 0 0;
+      line-height: 0;
+      pointer-events: none;
+    }
+    .ac-wave svg { display: block; width: 100%; height: clamp(2.2rem, 6vw, 4.5rem); }
+
+    /* --- Responsif -------------------------------------------------------- */
+    @media (max-width: 767px) {
+      .ac-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .ac-hero-right { align-items: center; }
+      .ac-title { font-size: clamp(2.4rem, 13vw, 3.4rem); }
+      .ac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ac-ida { max-width: 15rem; }
+      .ac-ida-tag { left: 50%; transform: translateX(-50%) rotate(-3deg); }
+      .ac-slogan { text-align: center; }
+    }
+    @media (min-width: 1024px) {
+      .ac-title { font-size: clamp(3.2rem, 5vw, 4.4rem); }
+      .ac-ida { max-width: 21rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ac-btn, .ac-card, .ac-ico {
+        transform: none !important;
+        transition: box-shadow 160ms ease-out, background-color 160ms ease-out,
+                    border-color 160ms ease-out, color 160ms ease-out !important;
       }
     }
   </style>
@@ -542,43 +607,81 @@
     <!-- ===================================================================
          1. LANDING PAGE / HALAMAN PEMBUKA
          =================================================================== -->
-    <section id="view-landing" class="relative min-h-screen overflow-hidden">
-      <div class="resik-hero">
-        <!-- Ilustrasi watercolor RESIK: dipakai utuh sebagai background hero.
-             Teks "RESIK" dan tombol "MULAI" sudah ada di dalam gambar. -->
-        <div class="resik-hero-art">
-          <picture>
-            <source media="(max-width: 640px)" srcset="assets/img/resik-hero-1280.jpg">
-            <img
-              src="assets/img/resik-hero.jpg"
-              alt="Ilustrasi RESIK — Ruang Edukasi Sampah Interaktif dan Kreatif: seorang siswi berhijab kuning mengajak memilah sampah ke tempat sampah hijau, kuning, dan merah di halaman sekolah."
-              class="resik-hero-img"
-              width="2560"
-              height="1439"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </picture>
+    <section id="view-landing" class="ac-landing">
+      <div class="ac-wrap">
 
-          <!-- Overlay transparan tepat di atas tombol MULAI pada gambar -->
-          <button
-            type="button"
-            class="resik-start-btn"
-            onclick="navigateTo('dashboard')"
-            aria-label="Mulai"
-          ></button>
+        <!-- 1. Pill identitas -->
+        <div class="ac-pill">
+          <span class="ac-pill-ico" aria-hidden="true">🎨</span>
+          <span class="ac-pill-txt">ART + RECYCLE</span>
+          <span class="ac-pill-tag">SENI RUPA KELAS V SD</span>
         </div>
 
-        <!-- Tautan kecil ke modal about (teks di dalam gambar tidak diubah) -->
-        <button
-          type="button"
-          class="resik-about-link"
-          onclick="openAboutModal()"
-          aria-label="Tentang ARTSYCLE"
-        >
-          <span aria-hidden="true">💡</span>
-          <span>Tentang ARTSYCLE</span>
-        </button>
+        <!-- 2. Hero: Bu Ida + judul -->
+        <div class="ac-hero">
+          <div class="ac-hero-left">
+            <img src="assets/img/ida.png" alt="Bu Ida, guru seni rupa, tersenyum sambil mengangkat kedua tangan mengajak berkreasi" class="ac-ida" width="584" height="788" fetchpriority="high" decoding="async" />
+            <span class="ac-ida-tag">Bu Ida</span>
+          </div>
+
+          <div class="ac-hero-right">
+            <img src="assets/img/logo.png" alt="" class="ac-logo" width="352" height="308" aria-hidden="true" loading="lazy" decoding="async" />
+            <h1 class="ac-title"><span class="ac-art">ART</span><span class="ac-cycle">CYCLE</span></h1>
+            <p class="ac-slogan">From Waste to Wonderful Art</p>
+          </div>
+        </div>
+
+        <!-- 3. Meja karya -->
+        <img src="assets/img/meja.png" alt="Karya daur ulang di atas meja: tempat pensil dari kaleng, burung hantu dari tutup botol, vas kaca bunga, dan bingkai lukisan bunga" class="ac-meja" width="1014" height="378" loading="lazy" decoding="async" />
+
+        <!-- 4. Kartu informasi -->
+        <div class="ac-info">
+          <span class="ac-info-ico" aria-hidden="true">♻️</span>
+          <div>
+            <h2 class="ac-info-h">Pilah Sampah, Olah Kreativitas, Ciptakan Karya!</h2>
+            <p class="ac-info-p">Belajar mengenali jenis sampah, memilah dengan tepat, dan menyulap barang bekas yang bersih &amp; aman menjadi karya seni rupa penuh makna.</p>
+          </div>
+        </div>
+
+        <!-- 5. Empat modul -->
+        <div class="ac-grid">
+          <button type="button" class="ac-card" onclick="navigateTo('knowWaste')">
+            <span class="ac-ico" aria-hidden="true">🔍</span>
+            <span class="ac-card-t">Kenali Sampah</span>
+          </button>
+          <button type="button" class="ac-card" onclick="navigateTo('createArt')">
+            <span class="ac-ico" aria-hidden="true">💡</span>
+            <span class="ac-card-t">Ide Kreatif</span>
+          </button>
+          <button type="button" class="ac-card" onclick="navigateTo('createArt')">
+            <span class="ac-ico" aria-hidden="true">🖌️</span>
+            <span class="ac-card-t">Langkah Berkarya</span>
+          </button>
+          <button type="button" class="ac-card" onclick="navigateTo('gallery')">
+            <span class="ac-ico" aria-hidden="true">🖼️</span>
+            <span class="ac-card-t">Galeri Karya</span>
+          </button>
+        </div>
+
+        <!-- 6+7. Aksi -->
+        <div class="ac-actions">
+          <button type="button" class="ac-btn ac-btn-main" onclick="navigateTo('dashboard')">
+            <span aria-hidden="true">▶</span>
+            <span>MULAI BERKREASI</span>
+          </button>
+          <button type="button" class="ac-btn ac-btn-alt" onclick="openAboutModal()">
+            <span aria-hidden="true">ⓘ</span>
+            <span>TENTANG ARTCYCLE</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 8. Gelombang dekoratif -->
+      <div class="ac-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0 54c180 34 300-18 480-8s300 46 480 30 300-46 480-30v74H0V54z" fill="#2E8B3A" opacity=".14"/>
+          <path d="M0 78c180 28 300-14 480-6s300 38 480 24 300-38 480-24v48H0V78z" fill="#1F6B3A" opacity=".1"/>
+        </svg>
       </div>
     </section>
 
