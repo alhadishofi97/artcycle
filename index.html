@@ -160,42 +160,123 @@
        LANDING ARTCYCLE — poster asli dipakai utuh + hotspot transparan
        ===================================================================== */
     /* =====================================================================
-       LANDING ARTCYCLE — poster asli, FULL WIDTH di semua device.
-       Poster mengisi 100% lebar layar: tidak ada ruang kosong kiri-kanan.
-       Poster portrait 736:1600 -> tinggi ikut rasio, scroll vertikal wajar.
-       Tidak pernah ada scroll horizontal.
+       LANDING ARTCYCLE — poster asli, dua orientasi:
+       • Landscape (layar lebar): gambar landscape 2-panel -> penuh layar, no scroll
+       • Portrait (HP): poster utuh -> tampil seperti aslinya
        ===================================================================== */
     .ac-landing {
       position: relative;
       width: 100%;
-      padding: 0;
-      background-color: #F3EEDD;
-      overflow-x: hidden;
+      height: 100dvh;
+      height: 100svh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #EFE9D6;
     }
+    /* Backdrop lembut: poster yang sama, diburamkan -> sisa ruang tidak pernah kosong */
     .ac-landing::before {
       content: '';
-      position: fixed;
-      inset: 0;
+      position: absolute;
+      inset: -6%;
       z-index: 0;
       background-image: url('assets/img/poster-736.jpg');
       background-size: cover;
       background-position: center;
-      filter: blur(48px) saturate(0.85) brightness(1.12);
-      opacity: 0.20;
+      filter: blur(34px) saturate(0.9) brightness(1.06);
+      opacity: 0.55;
       pointer-events: none;
     }
 
-    /* Pembungkus poster: SELALU 100% lebar layar, rasio asli dijaga ketat
-       supaya posisi persen hotspot tetap presisi di semua ukuran. */
-    .ac-poster-wrap {
+    /* Stage = kotak gambar. Ukuran mengikuti GAMBAR (bukan dipaksa),
+       jadi hotspot persen selalu jatuh tepat. Sisa ruang -> backdrop. */
+    .ac-stage {
       position: relative;
       z-index: 1;
       display: block;
+      margin: auto;
+      max-width: 100%;
+      max-height: 100%;
+    }
+    .ac-shot {
+      display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 736 / 1600;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* LANDSCAPE: kotak gambar = selebar layar DAN setinggi layar.
+       object-fit: cover dipakai supaya mengisi penuh; karena rasio gambar
+       (1.84) lebih lebar dari layar 16:9 (1.78), crop hanya ~3% di kanan-kiri
+       dan hotspot dikoreksi dengan transform scale pada stage. */
+    @media (min-aspect-ratio: 1/1) {
+      .ac-stage {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+      }
+      .ac-shot { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    }
+    /* PORTRAIT (HP): poster utuh 736:1600, dibatasi supaya tidak melar */
+    @media (max-aspect-ratio: 1/1) {
+      .ac-stage { width: min(100%, 34rem); aspect-ratio: 736 / 1600; height: auto; }
+      .ac-shot { width: 100%; height: auto; object-fit: contain; }
+    }
+
+    /* ---- Basis hotspot: transparan, menempel di atas gambar ---- */
+    .ac-hot {
+      position: absolute;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 9999px;
       overflow: hidden;
-      background: #FBF7EE;
+      z-index: 3;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 180ms ease-out, box-shadow 180ms ease-out, transform 180ms ease-out;
+    }
+    .ac-hot:hover,
+    .ac-hot:focus-visible {
+      background-color: rgba(255, 255, 255, 0.26);
+      box-shadow:
+        0 0 0 3px rgba(31, 107, 58, 0.85),
+        0 0 0 6px rgba(247, 201, 72, 0.55),
+        0 10px 26px -8px rgba(31, 107, 58, 0.5);
+      outline: none;
+    }
+    .ac-hot:active {
+      transform: scale(0.97);
+      background-color: rgba(247, 201, 72, 0.34);
+      box-shadow:
+        0 0 0 3px rgba(31, 107, 58, 0.95),
+        0 0 22px rgba(247, 201, 72, 0.6);
+      transition-duration: 90ms;
+    }
+
+    /* ---- Koordinat hotspot ---- */
+    /* Set A: PORTRAIT (poster 736x1600) */
+    .ac-hot-start  { left: 16.03%; top: 79.62%; width: 67.67%; height: 4.88%; }
+    .ac-hot-about  { left: 16.85%; top: 86.10%; width: 66.17%; height: 5.69%; border-radius: 0.6rem; }
+    .ac-hot-card   { top: 64.55%; height: 12.70%; border-radius: 0.75rem; }
+    .ac-hot-c1 { left: 5.43%;  width: 21.47%; }
+    .ac-hot-c2 { left: 28.12%; width: 21.34%; }
+    .ac-hot-c3 { left: 50.82%; width: 21.19%; }
+    .ac-hot-c4 { left: 73.37%; width: 21.33%; }
+
+    /* Set B: LANDSCAPE (gambar gabungan 2960x1609) */
+    @media (min-aspect-ratio: 1/1) {
+      .ac-hot-start { left: 58.242%; top: 59.468%; width: 33.652%; height: 9.705%; }
+      .ac-hot-about { left: 58.650%; top: 72.356%; width: 32.906%; height: 11.316%; }
+      .ac-hot-card  { top: 29.497%; height: 25.258%; }
+      .ac-hot-c1 { left: 52.971%; width: 10.677%; }
+      .ac-hot-c2 { left: 64.254%; width: 10.612%; }
+      .ac-hot-c3 { left: 75.543%; width: 10.538%; }
+      .ac-hot-c4 { left: 86.757%; width: 10.607%; }
     }
 
     /* Ripple lembut dari titik klik (mouse & sentuhan) */
@@ -220,30 +301,12 @@
     }
 
     /* MULAI BERKREASI — diukur piksel-per-piksel dari poster 736x1600 */
-    .ac-hot-start {
-      left: 16.03%;
-      top: 79.62%;
-      width: 67.67%;
-      height: 4.88%;
+    /* Hotspot diposisikan oleh JS (layoutHotspots) mengikuti geometri
+       object-fit: cover, supaya presisi di SEMUA ukuran layar. */
+
+    /* Data koordinat asli menempel di elemen (dibaca JS):
+       portrait = poster 736x1600 | landscape = gabungan 2960x1609 */
     }
-    /* TENTANG ARTCYCLE */
-    .ac-hot-about {
-      left: 16.85%;
-      top: 86.10%;
-      width: 66.17%;
-      height: 5.69%;
-      border-radius: 0.6rem;
-    }
-    /* Empat kartu modul — batas diambil dari border putih tiap kartu */
-    .ac-hot-card {
-      top: 64.55%;
-      height: 12.70%;
-      border-radius: 0.75rem;
-    }
-    .ac-hot-c1 { left: 5.43%;  width: 21.47%; }
-    .ac-hot-c2 { left: 28.12%; width: 21.34%; }
-    .ac-hot-c3 { left: 50.82%; width: 21.19%; }
-    .ac-hot-c4 { left: 73.37%; width: 21.33%; }
 
     /* =====================================================================
        KARTU MENU DASHBOARD — gaya cat air selaras poster landing
@@ -497,36 +560,21 @@
          1. LANDING PAGE / HALAMAN PEMBUKA
          =================================================================== -->
     <section id="view-landing" class="ac-landing">
-      <!-- Poster ARTCYCLE dipakai UTUH sesuai desain asli (tidak digambar ulang).
-           Semua teks & tombol sudah menyatu di gambar; area klik transparan
-           diletakkan tepat di atas tombolnya memakai persen terhadap poster. -->
-      <div class="ac-poster-wrap">
+      <!-- Poster ARTCYCLE dipakai APA ADANYA (tidak digambar ulang).
+           • Layar landscape -> gambar versi LANDSCAPE (2 bagian poster disatukan):
+             mengisi seluruh layar, tanpa scroll, tanpa ruang kosong.
+           • HP / portrait  -> poster UTUH (738:1600) seperti aslinya.
+           Hotspot transparan punya 2 set koordinat (lihat CSS). -->
+      <div class="ac-stage">
         <picture>
-          <source media="(max-width: 640px)" srcset="assets/img/poster-736.jpg">
-          <img
-            src="assets/img/poster.jpg"
-            alt="Poster ARTCYCLE bersama Bu Ida — ajakan memilah sampah dan berkreasi dari barang bekas untuk siswa kelas V SD"
-            class="ac-poster"
-            width="1472" height="3200"
-            fetchpriority="high" decoding="async"
-          />
+          <source media="(min-aspect-ratio: 1/1)" srcset="assets/img/landscape.jpg">
+          <img src="assets/img/poster.jpg"
+               alt="Poster ARTCYCLE bersama Bu Ida — ajakan memilah sampah dan berkreasi dari barang bekas untuk siswa kelas V SD"
+               class="ac-shot" width="1472" height="3200"
+               fetchpriority="high" decoding="async" />
         </picture>
 
-        <!-- Hotspot: MULAI BERKREASI (tombol hijau pada poster) -->
-        <button type="button" class="ac-hot ac-hot-start"
-                data-label="Mulai Berkreasi"
-                onpointerdown="acRipple(event, this)"
-                onclick="navigateTo('dashboard')"
-                aria-label="Mulai Berkreasi"></button>
-
-        <!-- Hotspot: TENTANG ARTCYCLE (tombol putih border kuning) -->
-        <button type="button" class="ac-hot ac-hot-about"
-                data-label="Tentang ARTCYCLE"
-                onpointerdown="acRipple(event, this)"
-                onclick="openAboutModal()"
-                aria-label="Tentang ARTCYCLE"></button>
-
-        <!-- Hotspot: empat kartu modul -->
+        <!-- Hotspot: 4 kartu modul -->
         <button type="button" class="ac-hot ac-hot-card ac-hot-c1"
                 data-label="Kenali Sampah"
                 onpointerdown="acRipple(event, this)"
@@ -543,6 +591,20 @@
                 data-label="Galeri Karya"
                 onpointerdown="acRipple(event, this)"
                 onclick="navigateTo('gallery')" aria-label="Galeri Karya"></button>
+
+        <!-- Hotspot: MULAI BERKREASI -->
+        <button type="button" class="ac-hot ac-hot-start"
+                data-label="Mulai Berkreasi"
+                onpointerdown="acRipple(event, this)"
+                onclick="navigateTo('dashboard')"
+                aria-label="Mulai Berkreasi"></button>
+
+        <!-- Hotspot: TENTANG ARTCYCLE -->
+        <button type="button" class="ac-hot ac-hot-about"
+                data-label="Tentang ARTCYCLE"
+                onpointerdown="acRipple(event, this)"
+                onclick="openAboutModal()"
+                aria-label="Tentang ARTCYCLE"></button>
       </div>
     </section>
 
@@ -2801,6 +2863,86 @@
       renderMissionUI();
       populateReflectionUI();
     });
-  </script>
+  
+
+
+    /* =====================================================================
+       Posisi hotspot landing dihitung dari geometri gambar sebenarnya,
+       sehingga tetap presisi saat object-fit: cover memotong gambar.
+       ===================================================================== */
+    const AC_HOT = {
+      landscape: {
+        nat: [2960, 1609],
+        items: [
+          ['.ac-hot-c1',    52.971, 29.497, 10.677, 25.258],
+          ['.ac-hot-c2',    64.254, 29.497, 10.612, 25.258],
+          ['.ac-hot-c3',    75.543, 29.497, 10.538, 25.258],
+          ['.ac-hot-c4',    86.757, 29.497, 10.607, 25.258],
+          ['.ac-hot-start', 58.242, 59.468, 33.652,  9.705],
+          ['.ac-hot-about', 58.650, 72.356, 32.906, 11.316]
+        ]
+      },
+      portrait: {
+        nat: [736, 1600],
+        items: [
+          ['.ac-hot-c1',     5.43, 64.55, 21.47, 12.70],
+          ['.ac-hot-c2',    28.12, 64.55, 21.34, 12.70],
+          ['.ac-hot-c3',    50.82, 64.55, 21.19, 12.70],
+          ['.ac-hot-c4',    73.37, 64.55, 21.33, 12.70],
+          ['.ac-hot-start', 16.03, 79.62, 67.67,  4.88],
+          ['.ac-hot-about', 16.85, 86.10, 66.17,  5.69]
+        ]
+      }
+    };
+
+    function acLayoutHotspots() {
+      const stage = document.querySelector('.ac-stage');
+      const img = document.querySelector('.ac-shot');
+      if (!stage || !img || !img.naturalWidth) return;
+
+      const landscape = window.matchMedia('(min-aspect-ratio: 1/1)').matches;
+      const cfg = landscape ? AC_HOT.landscape : AC_HOT.portrait;
+
+      // kotak gambar di layar (posisi relatif ke stage)
+      const ir = img.getBoundingClientRect();
+      const sr = stage.getBoundingClientRect();
+      const boxW = ir.width, boxH = ir.height;
+      const natW = img.naturalWidth, natH = img.naturalHeight;
+
+      // geometri object-fit
+      const fit = landscape
+        ? Math.max(boxW / natW, boxH / natH)    // cover
+        : Math.min(boxW / natW, boxH / natH);   // contain
+      const drawW = natW * fit, drawH = natH * fit;
+      const offX = (ir.left - sr.left) + (boxW - drawW) / 2;
+      const offY = (ir.top - sr.top) + (boxH - drawH) / 2;
+
+      cfg.items.forEach(([sel, x, y, w, h]) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        el.style.left   = (offX + drawW * x / 100) + 'px';
+        el.style.top    = (offY + drawH * y / 100) + 'px';
+        el.style.width  = (drawW * w / 100) + 'px';
+        el.style.height = (drawH * h / 100) + 'px';
+      });
+    }
+
+    (function acInit() {
+      const run = () => acLayoutHotspots();
+      window.addEventListener('resize', run);
+      window.addEventListener('orientationchange', run);
+      window.addEventListener('load', run);
+      document.addEventListener('DOMContentLoaded', run);
+      const stage = document.querySelector('.ac-stage');
+      if (window.ResizeObserver && stage) new ResizeObserver(run).observe(stage);
+      [0, 50, 150, 400, 900, 1600].forEach(ms => setTimeout(run, ms));
+      // saat masuk kembali ke landing
+      const origNav = window.navigateTo;
+      if (typeof origNav === 'function') {
+        window.navigateTo = function (v) { const r = origNav.apply(this, arguments); if (v === 'landing') setTimeout(run, 60); return r; };
+      }
+    })();
+
+</script>
 </body>
 </html>
