@@ -81,6 +81,17 @@
       box-shadow: 0 18px 34px -10px rgba(16, 185, 129, 0.16), 0 6px 14px -4px rgba(249, 115, 22, 0.1);
     }
 
+    /* Gallery detail modal: melebar saat item punya video */
+    #gallery-detail-modal .modal-wide {
+      max-width: 48rem;
+      padding: 1rem;
+    }
+    @media (min-width: 640px) {
+      #gallery-detail-modal .modal-wide {
+        padding: 1.75rem;
+      }
+    }
+
     /* Floating ambient art & eco elements */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
@@ -989,7 +1000,7 @@
 
       <!-- Detail Modal / Card Drawer -->
       <div id="gallery-detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
-        <div class="card-art max-w-xl w-full p-6 sm:p-8 relative animate-pop-in max-h-[90vh] overflow-y-auto">
+        <div id="gallery-modal-box" class="card-art max-w-xl w-full p-6 sm:p-8 relative animate-pop-in max-h-[90vh] overflow-y-auto">
           <button onclick="closeGalleryModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-600 font-bold flex items-center justify-center">
             ✕
           </button>
@@ -2019,17 +2030,17 @@
        =================================================================== */
     const GALLERY_ITEMS = [
       // A. PAPER ART
-      { id: 'p1', cat: 'PAPER ART', title: 'Kolase dari kertas bekas', emoji: '✂️', materials: 'Kertas warna bekas yang bersih, kertas gambar bekas, lem kertas aman', technique: 'Kolase (menempel potongan kertas pada bidang datar)', aesthetics: 'Perpaduan warna dan bentuk potongan kertas menciptakan tekstur ceria.', benefit: 'Memanfaatkan sisa kertas agar tidak terbuang dan melatih ketelitian.' },
-      { id: 'p2', cat: 'PAPER ART', title: 'Mozaik dari potongan kertas', emoji: '🧩', materials: 'Kertas bekas aneka warna, papan karton/kertas tebal, lem', technique: 'Mozaik (menyusun potongan kecil berpola dengan celah teratur)', aesthetics: 'Pola kepingan kecil membentuk gambar yang rapi dan artistik.', benefit: 'Melatih kesabaran serta mengolah kertas sisa menjadi hiasan.' },
+      { id: 'p1', cat: 'PAPER ART', title: 'Kolase dari kertas bekas', emoji: '✂️', video: 'c_od78OHMQk', materials: 'Kertas warna bekas yang bersih, kertas gambar bekas, lem kertas aman', technique: 'Kolase (menempel potongan kertas pada bidang datar)', aesthetics: 'Perpaduan warna dan bentuk potongan kertas menciptakan tekstur ceria.', benefit: 'Memanfaatkan sisa kertas agar tidak terbuang dan melatih ketelitian.' },
+      { id: 'p2', cat: 'PAPER ART', title: 'Mozaik dari potongan kertas', emoji: '🧩', video: 'Wk4jqehpurw', materials: 'Kertas bekas aneka warna, papan karton/kertas tebal, lem', technique: 'Mozaik (menyusun potongan kecil berpola dengan celah teratur)', aesthetics: 'Pola kepingan kecil membentuk gambar yang rapi dan artistik.', benefit: 'Melatih kesabaran serta mengolah kertas sisa menjadi hiasan.' },
       { id: 'p3', cat: 'PAPER ART', title: 'Hiasan dinding', emoji: '🎀', materials: 'Kertas lipat/kertas bekas bersih, benang, kardus tipis', technique: 'Melipat, menggunting (dengan pendampingan), dan merangkai', aesthetics: 'Memberi nuansa hidup dan warna pada dinding kamar atau kelas.', benefit: 'Memperindah ruangan sekaligus mengurangi sampah kertas.' },
-      { id: 'p4', cat: 'PAPER ART', title: 'Diorama dari kardus', emoji: '🏞️', materials: 'Kardus bekas bersih, kertas bekas, cat/krayon, lem', technique: 'Konstruksi & menempel lapisan kedalaman', aesthetics: 'Tampilan tiga dimensi yang bercerita tentang lingkungan atau alam.', benefit: 'Media belajar visual yang menarik dan melatih kreativitas ruang.' },
+      { id: 'p4', cat: 'PAPER ART', title: 'Diorama dari kardus', emoji: '🏞️', video: 'eArx2H6FwZM', materials: 'Kardus bekas bersih, kertas bekas, cat/krayon, lem', technique: 'Konstruksi & menempel lapisan kedalaman', aesthetics: 'Tampilan tiga dimensi yang bercerita tentang lingkungan atau alam.', benefit: 'Media belajar visual yang menarik dan melatih kreativitas ruang.' },
       { id: 'p5', cat: 'PAPER ART', title: 'Miniatur rumah dari kardus', emoji: '🏡', materials: 'Kardus bekas, potongan kertas, tutup botol sebagai hiasan', technique: 'Konstruksi (merakit bidang menjadi bentuk bangunan)', aesthetics: 'Bentuk atap, jendela, dan pintu mini yang unik dan menggemaskan.', benefit: 'Melatih keterampilan merancang bangun ruang secara sederhana.' },
 
       // B. PLASTIC ART
-      { id: 'pl1', cat: 'PLASTIC ART', title: 'Bunga hias dari plastik bersih', emoji: '🌸', materials: 'Botol/kemasan plastik bersih & aman, sedotan/stik bekas, cat/spidol', technique: 'Membentuk kelopak & merangkai', aesthetics: 'Kelopak warna-warni yang tidak mudah layu untuk vas meja.', benefit: 'Mengurangi sampah plastik sekali pakai menjadi dekorasi ceria.' },
-      { id: 'pl2', cat: 'PLASTIC ART', title: 'Pot tanaman dari botol plastik', emoji: '🪴', materials: 'Botol plastik bersih (bagian bawah), tanah, tanaman kecil/daun hias', technique: 'Memotong dengan bantuan guru/orang tua & menghias permukaan', aesthetics: 'Dapat dilukis motif lucu agar tampak segar dan ramah lingkungan.', benefit: 'Memiliki nilai guna nyata untuk menanam tanaman hijau.' },
+      { id: 'pl1', cat: 'PLASTIC ART', title: 'Bunga hias dari plastik bersih', emoji: '🌸', video: 'CqNrg02kMuQ', materials: 'Botol/kemasan plastik bersih & aman, sedotan/stik bekas, cat/spidol', technique: 'Membentuk kelopak & merangkai', aesthetics: 'Kelopak warna-warni yang tidak mudah layu untuk vas meja.', benefit: 'Mengurangi sampah plastik sekali pakai menjadi dekorasi ceria.' },
+      { id: 'pl2', cat: 'PLASTIC ART', title: 'Pot tanaman dari botol plastik', emoji: '🪴', video: 'deR2YjRmOt4', materials: 'Botol plastik bersih (bagian bawah), tanah, tanaman kecil/daun hias', technique: 'Memotong dengan bantuan guru/orang tua & menghias permukaan', aesthetics: 'Dapat dilukis motif lucu agar tampak segar dan ramah lingkungan.', benefit: 'Memiliki nilai guna nyata untuk menanam tanaman hijau.' },
       { id: 'pl3', cat: 'PLASTIC ART', title: 'Tempat pensil', emoji: '✏️', materials: 'Botol plastik bersih, kertas kado/kertas bekas, lem, hiasan aman', technique: 'Melapisi permukaan & menempel dekorasi', aesthetics: 'Rapi, berwarna, dan membuat meja belajar lebih tertata.', benefit: 'Membantu merapikan pensil, pulpen, dan penggaris.' },
-      { id: 'pl4', cat: 'PLASTIC ART', title: 'Hiasan dekoratif', emoji: '🎐', materials: 'Potongan plastik bersih tidak tajam, tali/benang, manik-manik bekas', technique: 'Meronce & menggantung', aesthetics: 'Bergerak lembut tertiup angin dan memantulkan cahaya.', benefit: 'Menghias sudut ruangan dengan bahan bekas bernilai.' },
+      { id: 'pl4', cat: 'PLASTIC ART', title: 'Hiasan dekoratif', emoji: '🎐', video: 'xplcqlpYfbw', materials: 'Potongan plastik bersih tidak tajam, tali/benang, manik-manik bekas', technique: 'Meronce & menggantung', aesthetics: 'Bergerak lembut tertiup angin dan memantulkan cahaya.', benefit: 'Menghias sudut ruangan dengan bahan bekas bernilai.' },
 
       // C. NATURAL ART
       { id: 'n1', cat: 'NATURAL ART', title: 'Kolase daun kering', emoji: '🍂', materials: 'Daun kering yang bersih & jatuh alami, ranting kecil, papan kertas, lem', technique: 'Kolase bahan alam', aesthetics: 'Warna cokelat, kuning, dan hijau kering memberi kesan hangat alami.', benefit: 'Memanfaatkan daun gugur dan melatih kepekaan terhadap alam.' },
@@ -2048,6 +2059,14 @@
     function initGallery() {
       renderGalleryTabs();
       renderGalleryGrid();
+
+      // Modal galeri memakai position:fixed. Selama section masih punya transform
+      // (sisa animasi pop-in), fixed terikat ke section, bukan ke viewport — modal
+      // jadi muncul jauh di bawah layar. Lepas class animasinya setelah selesai.
+      const galleryView = document.getElementById('view-gallery');
+      galleryView.addEventListener('animationend', (e) => {
+        if (e.target === galleryView) galleryView.classList.remove('animate-pop-in');
+      });
     }
 
     function renderGalleryTabs() {
@@ -2091,6 +2110,7 @@
               ${item.emoji}
             </div>
             <h4 class="font-display text-lg font-bold text-slate-800">${item.title}</h4>
+            ${item.video ? '<span class="inline-block mt-1.5 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500 text-white">▶ Video</span>' : ''}
             <p class="text-xs text-slate-600 mt-1 line-clamp-2"><strong>Teknik:</strong> ${item.technique}</p>
           </div>
           <p class="text-xs text-emerald-700 font-bold mt-3">Klik untuk info lengkap</p>
@@ -2102,12 +2122,41 @@
       const item = GALLERY_ITEMS.find(g => g.id === id);
       if (!item) return;
 
+      const modalBox = document.getElementById('gallery-modal-box');
+      const hasVideo = !!item.video;
+
+      // Pastikan sisa transform animasi section sudah lepas, supaya modal fixed
+      // benar-benar menempel ke viewport walau kartu diklik saat animasi berjalan.
+      document.getElementById('view-gallery').classList.remove('animate-pop-in');
+
+      // Emoji hero: kecilkan saat ada video supaya player terlihat tanpa scroll jauh
+      const emojiBlock = hasVideo
+        ? `<div class="my-3 h-16 rounded-xl bg-gradient-to-br from-amber-50 to-emerald-100 flex items-center justify-center text-3xl border border-emerald-200">
+             ${item.emoji}
+           </div>`
+        : `<div class="my-4 h-36 rounded-2xl bg-gradient-to-br from-amber-50 to-emerald-100 flex items-center justify-center text-6xl border border-emerald-200">
+             ${item.emoji}
+           </div>`;
+
+      const videoBlock = hasVideo ? `
+        <div class="mt-4 aspect-video rounded-xl overflow-hidden border-2 border-emerald-200 bg-slate-900">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/${item.video}?rel=0"
+            class="w-full h-full"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="Video tutorial: ${item.title}"
+          ></iframe>
+        </div>
+      ` : '';
+
       document.getElementById('gallery-modal-content').innerHTML = `
         <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-sky-100 text-sky-800">${item.cat}</span>
-        <div class="my-4 h-36 rounded-2xl bg-gradient-to-br from-amber-50 to-emerald-100 flex items-center justify-center text-6xl border border-emerald-200">
-          ${item.emoji}
-        </div>
+        ${emojiBlock}
         <h3 class="font-display text-2xl font-bold text-slate-900">${item.title}</h3>
+        ${videoBlock}
         <div class="mt-4 space-y-3 text-sm text-slate-700">
           <div class="p-3 rounded-xl bg-slate-50">
             <strong class="text-emerald-800">🧩 Bahan yang Digunakan:</strong>
@@ -2129,10 +2178,18 @@
         <p class="text-[11px] text-amber-800 font-bold mt-4">⚠️ Selalu pastikan bahan bersih, kering, aman, dan gunakan alat potong dengan pendampingan.</p>
       `;
       document.getElementById('gallery-detail-modal').classList.remove('hidden');
+      modalBox.classList.toggle('modal-wide', hasVideo);
+      modalBox.classList.toggle('p-6', !hasVideo);
+      modalBox.classList.toggle('sm:p-8', !hasVideo);
     }
 
     function closeGalleryModal() {
       document.getElementById('gallery-detail-modal').classList.add('hidden');
+      // Kosongkan konten supaya iframe (audio/video) benar-benar berhenti
+      document.getElementById('gallery-modal-content').innerHTML = '';
+      const modalBox = document.getElementById('gallery-modal-box');
+      modalBox.classList.remove('modal-wide');
+      modalBox.classList.add('p-6', 'sm:p-8');
     }
 
     /* ===================================================================
