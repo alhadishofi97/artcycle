@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RESIK — Ruang Edukasi Sampah Interaktif dan Kreatif</title>
+  <title>ARTCYCLE — From Waste to Wonderful Art!</title>
   <!-- Google Fonts: Fredoka & Nunito for playful, legible elementary school typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,302 +157,92 @@
     }
 
     /* =====================================================================
-       LANDING ARTCYCLE (Bu Ida) — dipakai hanya di #view-landing
+       LANDING ARTCYCLE — poster asli dipakai utuh + hotspot transparan
        ===================================================================== */
     .ac-landing {
-      position: relative;
-      overflow: hidden;
       background-color: #FBF7EE;
-      background-image:
-        radial-gradient(ellipse 70% 42% at 12% 6%, rgba(46, 139, 58, 0.10) 0%, transparent 62%),
-        radial-gradient(ellipse 60% 38% at 92% 12%, rgba(247, 201, 72, 0.16) 0%, transparent 60%),
-        radial-gradient(ellipse 80% 40% at 50% 96%, rgba(46, 139, 58, 0.10) 0%, transparent 66%);
-      padding: clamp(0.9rem, 2.4vw, 2rem) clamp(0.85rem, 3vw, 2.5rem) clamp(2.4rem, 5vw, 4rem);
+      padding: 0;
     }
 
-    .ac-wrap {
+    /* Pembungkus poster: rasio asli 736 x 1600 (0.46) dijaga ketat supaya
+       posisi persen hotspot selalu jatuh tepat di atas tombol pada gambar. */
+    .ac-poster-wrap {
       position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 62rem;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: clamp(0.85rem, 2vw, 1.5rem);
-    }
-
-    /* --- 1. Pill identitas ------------------------------------------------ */
-    .ac-pill {
-      align-self: center;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.3rem 0.42rem 0.3rem 0.62rem;
-      background: #FFFFFF;
-      border: 2px solid #CFE7CF;
-      border-radius: 9999px;
-      box-shadow: 0 2px 10px -4px rgba(31, 107, 58, 0.3);
+      /* Desktop: tinggi dibatasi viewport supaya SELURUH poster (termasuk
+         tombol MULAI di bawah) terlihat tanpa scroll, rasio 736:1600 dijaga. */
+      height: min(100dvh, 60rem);
+      width: auto;
       max-width: 100%;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .ac-pill-ico { font-size: clamp(0.8rem, 1.6vw, 1rem); line-height: 1; }
-    .ac-pill-txt {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      color: #1F6B3A;
-      letter-spacing: 0.07em;
-      font-size: clamp(0.66rem, 1.5vw, 0.86rem);
-    }
-    .ac-pill-tag {
-      background: #F7C948;
-      color: #3D2B00;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      font-size: clamp(0.5rem, 1.2vw, 0.66rem);
-      padding: 0.2rem 0.55rem;
-      border-radius: 9999px;
-      white-space: nowrap;
-    }
-
-    /* --- 2. Hero --------------------------------------------------------- */
-    .ac-hero {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      align-items: center;
-      gap: clamp(0.5rem, 2vw, 1.5rem);
-    }
-    .ac-hero-left {
-      position: relative;
-      display: flex;
-      justify-content: center;
-    }
-    .ac-ida {
+      margin: 0 auto;
+      aspect-ratio: 736 / 1600;
+      overflow: hidden;
       display: block;
-      width: 100%;
-      max-width: 19rem;
-      height: auto;
     }
-    .ac-ida-tag {
-      position: absolute;
-      left: 4%;
-      bottom: 6%;
-      background: #FFF9E6;
-      color: #1F6B3A;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      font-size: clamp(0.6rem, 1.3vw, 0.82rem);
-      padding: 0.22rem 0.7rem;
-      border-radius: 0.55rem;
-      border: 2px solid #F7C948;
-      box-shadow: 0 4px 10px -5px rgba(31, 107, 58, 0.5);
-      transform: rotate(-3deg);
-      white-space: nowrap;
-    }
-    .ac-hero-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: clamp(0.25rem, 0.8vw, 0.6rem);
-      min-width: 0;
-    }
-    .ac-logo {
-      display: block;
-      width: clamp(3.1rem, 8vw, 4.6rem);
-      height: auto;
-      margin-bottom: 0.1rem;
-    }
-    .ac-title {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 0.94;
-      font-size: clamp(2rem, 8.4vw, 4.1rem);
-      margin: 0;
-      text-shadow: 0 3px 0 rgba(31, 107, 58, 0.10);
-      word-break: break-word;
-    }
-    .ac-art { color: #2E8B3A; }
-    .ac-cycle { color: #F26B21; }
-    .ac-slogan {
-      display: inline-block;
-      margin: 0;
-      background: #1F6B3A;
-      color: #FFFFFF;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 600;
-      font-size: clamp(0.62rem, 1.9vw, 0.98rem);
-      padding: 0.3rem 0.85rem;
-      border-radius: 0.5rem;
-      box-shadow: 0 6px 14px -8px rgba(31, 107, 58, 0.7);
-    }
-
-    /* --- 3. Meja karya --------------------------------------------------- */
-    .ac-meja {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 1rem;
-      margin-top: clamp(-0.4rem, -0.6vw, 0rem);
-    }
-
-    /* --- 4. Kartu info --------------------------------------------------- */
-    .ac-info {
-      display: flex;
-      align-items: flex-start;
-      gap: clamp(0.6rem, 1.6vw, 1rem);
-      background: #FFFFFF;
-      border: 2px solid #DCEBDC;
-      border-radius: 1.1rem;
-      padding: clamp(0.85rem, 2.2vw, 1.5rem);
-      box-shadow: 0 10px 26px -18px rgba(31, 107, 58, 0.6);
-    }
-    .ac-info-ico { font-size: clamp(1.3rem, 3.2vw, 1.9rem); line-height: 1.1; flex: none; }
-    .ac-info-h {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      color: #1F6B3A;
-      font-size: clamp(0.95rem, 2.6vw, 1.3rem);
-      line-height: 1.25;
-      margin: 0 0 0.3rem;
-    }
-    .ac-info-p {
-      color: #4B5B52;
-      font-size: clamp(0.75rem, 1.7vw, 0.92rem);
-      line-height: 1.55;
-      margin: 0;
-    }
-
-    /* --- 5. Empat modul -------------------------------------------------- */
-    .ac-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(0.5rem, 1.4vw, 0.9rem);
-    }
-    .ac-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      padding: clamp(0.6rem, 1.8vw, 1.1rem) 0.4rem;
-      background: #E6F4E6;
-      border: 2px solid #CFE7CF;
-      border-radius: 0.95rem;
-      cursor: pointer;
-      text-align: center;
-      transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out, background-color 200ms ease-out;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .ac-card:hover,
-    .ac-card:focus-visible {
-      transform: translateY(-4px);
-      background: #FFFFFF;
-      border-color: #F7C948;
-      box-shadow: 0 12px 24px -10px rgba(31, 107, 58, 0.45);
-      outline: none;
-    }
-    .ac-card:active { transform: translateY(-1px) scale(0.98); }
-    .ac-ico {
-      font-size: clamp(1.15rem, 3.4vw, 1.7rem);
-      line-height: 1;
-      transition: transform 200ms ease-out;
-    }
-    .ac-card:hover .ac-ico,
-    .ac-card:focus-visible .ac-ico { transform: scale(1.08); }
-    .ac-card-t {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 600;
-      color: #1F6B3A;
-      font-size: clamp(0.62rem, 1.6vw, 0.85rem);
-      line-height: 1.2;
-    }
-
-    /* --- 6+7. Tombol aksi ------------------------------------------------ */
-    .ac-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(0.5rem, 1.2vw, 0.75rem);
-      margin-top: clamp(0.15rem, 0.6vw, 0.4rem);
-    }
-    .ac-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      width: 100%;
-      max-width: 25rem;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      font-size: clamp(0.85rem, 2.2vw, 1.1rem);
-      letter-spacing: 0.03em;
-      padding: clamp(0.7rem, 1.8vw, 0.95rem) 1.5rem;
-      border-radius: 9999px;
-      cursor: pointer;
-      transition: transform 200ms ease-out, box-shadow 200ms ease-out, background-color 200ms ease-out, border-color 200ms ease-out;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .ac-btn-main {
-      background: linear-gradient(180deg, #2E8B3A 0%, #1F6B3A 100%);
-      color: #FFFFFF;
-      border: 0;
-      box-shadow: 0 10px 22px -12px rgba(31, 107, 58, 0.9);
-    }
-    .ac-btn-alt {
-      background: #FFFFFF;
-      color: #1F6B3A;
-      border: 2px solid #F7C948;
-      box-shadow: 0 6px 16px -12px rgba(31, 107, 58, 0.7);
-    }
-
-    /* Hover & tekan: satu aturan untuk semua tombol (sesuai spesifikasi) */
-    .ac-btn:hover,
-    .ac-btn:focus-visible {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 10px 24px -8px rgba(31, 107, 58, 0.55);
-      outline: none;
-    }
-    .ac-btn:active {
-      transform: translateY(0) scale(0.98);
-    }
-    .ac-btn-alt:hover,
-    .ac-btn-alt:focus-visible {
-      background: #FFF9E6;
-      border-color: #E9B62F;
-    }
-
-    /* --- 8. Gelombang bawah ---------------------------------------------- */
-    .ac-wave {
-      position: absolute;
-      inset: auto 0 0 0;
-      line-height: 0;
-      pointer-events: none;
-    }
-    .ac-wave svg { display: block; width: 100%; height: clamp(2.2rem, 6vw, 4.5rem); }
-
-    /* --- Responsif -------------------------------------------------------- */
+    /* HP / tablet tegak: poster selebar layar supaya teks tetap terbaca,
+       tinggi mengikuti rasio (boleh sedikit scroll ke bawah). */
     @media (max-width: 767px) {
-      .ac-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-      .ac-hero-right { align-items: center; }
-      .ac-title { font-size: clamp(2.4rem, 13vw, 3.4rem); }
-      .ac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .ac-ida { max-width: 15rem; }
-      .ac-ida-tag { left: 50%; transform: translateX(-50%) rotate(-3deg); }
-      .ac-slogan { text-align: center; }
+      .ac-poster-wrap {
+        height: auto;
+        width: 100%;
+        max-width: 34rem;
+      }
     }
-    @media (min-width: 1024px) {
-      .ac-title { font-size: clamp(3.2rem, 5vw, 4.4rem); }
-      .ac-ida { max-width: 21rem; }
+    .ac-poster {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
     }
+
+    /* --- Hotspot transparan di atas elemen poster --- */
+    .ac-hot {
+      position: absolute;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 9999px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 180ms ease-out, box-shadow 180ms ease-out;
+    }
+    .ac-hot:hover,
+    .ac-hot:focus-visible {
+      background-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 0 0 3px rgba(247, 201, 72, 0.75), 0 0 26px rgba(247, 201, 72, 0.45);
+      outline: none;
+    }
+    .ac-hot:active { background-color: rgba(255, 255, 255, 0.26); }
+
+    /* MULAI BERKREASI — diukur piksel-per-piksel dari poster 736x1600 */
+    .ac-hot-start {
+      left: 16.03%;
+      top: 79.62%;
+      width: 67.67%;
+      height: 4.88%;
+    }
+    /* TENTANG ARTCYCLE */
+    .ac-hot-about {
+      left: 16.85%;
+      top: 86.10%;
+      width: 66.17%;
+      height: 5.69%;
+      border-radius: 0.6rem;
+    }
+    /* Empat kartu modul — batas diambil dari border putih tiap kartu */
+    .ac-hot-card {
+      top: 64.55%;
+      height: 12.70%;
+      border-radius: 0.75rem;
+    }
+    .ac-hot-c1 { left: 5.43%;  width: 21.47%; }
+    .ac-hot-c2 { left: 28.12%; width: 21.34%; }
+    .ac-hot-c3 { left: 50.82%; width: 21.19%; }
+    .ac-hot-c4 { left: 73.37%; width: 21.33%; }
 
     @media (prefers-reduced-motion: reduce) {
-      .ac-btn, .ac-card, .ac-ico {
-        transform: none !important;
-        transition: box-shadow 160ms ease-out, background-color 160ms ease-out,
-                    border-color 160ms ease-out, color 160ms ease-out !important;
-      }
+      .ac-hot { transition: background-color 160ms ease-out; }
     }
   </style>
 </head>
@@ -608,88 +398,40 @@
          1. LANDING PAGE / HALAMAN PEMBUKA
          =================================================================== -->
     <section id="view-landing" class="ac-landing">
-      <div class="ac-wrap">
+      <!-- Poster ARTCYCLE dipakai UTUH sesuai desain asli (tidak digambar ulang).
+           Semua teks & tombol sudah menyatu di gambar; area klik transparan
+           diletakkan tepat di atas tombolnya memakai persen terhadap poster. -->
+      <div class="ac-poster-wrap">
+        <picture>
+          <source media="(max-width: 640px)" srcset="assets/img/poster-736.jpg">
+          <img
+            src="assets/img/poster.jpg"
+            alt="Poster ARTCYCLE bersama Bu Ida — ajakan memilah sampah dan berkreasi dari barang bekas untuk siswa kelas V SD"
+            class="ac-poster"
+            width="1472" height="3200"
+            fetchpriority="high" decoding="async"
+          />
+        </picture>
 
-        <!-- 1. Pill identitas -->
-        <div class="ac-pill">
-          <span class="ac-pill-ico" aria-hidden="true">🎨</span>
-          <span class="ac-pill-txt">ART + RECYCLE</span>
-          <span class="ac-pill-tag">SENI RUPA KELAS V SD</span>
-        </div>
+        <!-- Hotspot: MULAI BERKREASI (tombol hijau pada poster) -->
+        <button type="button" class="ac-hot ac-hot-start"
+                onclick="navigateTo('dashboard')"
+                aria-label="Mulai Berkreasi"></button>
 
-        <!-- 2. Hero: Bu Ida + judul -->
-        <div class="ac-hero">
-          <div class="ac-hero-left">
-            <img src="assets/img/ida.png" alt="Bu Ida, guru seni rupa, tersenyum sambil mengangkat kedua tangan mengajak berkreasi" class="ac-ida" width="584" height="788" fetchpriority="high" decoding="async" />
-            <span class="ac-ida-tag">Bu Ida</span>
-          </div>
+        <!-- Hotspot: TENTANG ARTCYCLE (tombol putih border kuning) -->
+        <button type="button" class="ac-hot ac-hot-about"
+                onclick="openAboutModal()"
+                aria-label="Tentang ARTCYCLE"></button>
 
-          <div class="ac-hero-right">
-            <span class="ac-logo" aria-hidden="true">
-              <svg viewBox="0 0 64 64" fill="none" role="presentation">
-                <path d="M32 5l5.6 11.4 12.6 1.8-9.1 8.9 2.2 12.5L32 33.7l-11.3 5.9 2.2-12.5-9.1-8.9 12.6-1.8L32 5z" fill="#E6F4E6" stroke="#2E8B3A" stroke-width="2.4" stroke-linejoin="round"/>
-                <circle cx="26" cy="26" r="3.4" fill="#F7C948"/>
-                <circle cx="38" cy="24" r="2.8" fill="#F26B21"/>
-                <circle cx="33" cy="33" r="2.6" fill="#2E8B3A"/>
-                <path d="M43 40c3 3.5 4.6 7.2 4.6 10.4 0 4-2.6 6.6-6.2 6.6s-6-2.6-6-6.2c0-2.6 1.4-5 3.8-8.2l3.8-2.6z" fill="#F7C948" stroke="#1F6B3A" stroke-width="1.8" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <h1 class="ac-title"><span class="ac-art">ART</span><span class="ac-cycle">CYCLE</span></h1>
-            <p class="ac-slogan">From Waste to Wonderful Art</p>
-          </div>
-        </div>
-
-        <!-- 3. Meja karya -->
-        <img src="assets/img/meja.png" alt="Karya daur ulang di atas meja: tempat pensil dari kaleng, burung hantu dari tutup botol, vas kaca bunga, dan bingkai lukisan bunga" class="ac-meja" width="1014" height="378" loading="lazy" decoding="async" />
-
-        <!-- 4. Kartu informasi -->
-        <div class="ac-info">
-          <span class="ac-info-ico" aria-hidden="true">♻️</span>
-          <div>
-            <h2 class="ac-info-h">Pilah Sampah, Olah Kreativitas, Ciptakan Karya!</h2>
-            <p class="ac-info-p">Belajar mengenali jenis sampah, memilah dengan tepat, dan menyulap barang bekas yang bersih &amp; aman menjadi karya seni rupa penuh makna.</p>
-          </div>
-        </div>
-
-        <!-- 5. Empat modul -->
-        <div class="ac-grid">
-          <button type="button" class="ac-card" onclick="navigateTo('knowWaste')">
-            <span class="ac-ico" aria-hidden="true">🔍</span>
-            <span class="ac-card-t">Kenali Sampah</span>
-          </button>
-          <button type="button" class="ac-card" onclick="navigateTo('createArt')">
-            <span class="ac-ico" aria-hidden="true">💡</span>
-            <span class="ac-card-t">Ide Kreatif</span>
-          </button>
-          <button type="button" class="ac-card" onclick="navigateTo('createArt')">
-            <span class="ac-ico" aria-hidden="true">🖌️</span>
-            <span class="ac-card-t">Langkah Berkarya</span>
-          </button>
-          <button type="button" class="ac-card" onclick="navigateTo('gallery')">
-            <span class="ac-ico" aria-hidden="true">🖼️</span>
-            <span class="ac-card-t">Galeri Karya</span>
-          </button>
-        </div>
-
-        <!-- 6+7. Aksi -->
-        <div class="ac-actions">
-          <button type="button" class="ac-btn ac-btn-main" onclick="navigateTo('dashboard')">
-            <span aria-hidden="true">▶</span>
-            <span>MULAI BERKREASI</span>
-          </button>
-          <button type="button" class="ac-btn ac-btn-alt" onclick="openAboutModal()">
-            <span aria-hidden="true">ⓘ</span>
-            <span>TENTANG ARTCYCLE</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 8. Gelombang dekoratif -->
-      <div class="ac-wave" aria-hidden="true">
-        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-          <path d="M0 54c180 34 300-18 480-8s300 46 480 30 300-46 480-30v74H0V54z" fill="#2E8B3A" opacity=".14"/>
-          <path d="M0 78c180 28 300-14 480-6s300 38 480 24 300-38 480-24v48H0V78z" fill="#1F6B3A" opacity=".1"/>
-        </svg>
+        <!-- Hotspot: empat kartu modul -->
+        <button type="button" class="ac-hot ac-hot-card ac-hot-c1"
+                onclick="navigateTo('knowWaste')" aria-label="Kenali Sampah"></button>
+        <button type="button" class="ac-hot ac-hot-card ac-hot-c2"
+                onclick="navigateTo('createArt')" aria-label="Ide Kreatif"></button>
+        <button type="button" class="ac-hot ac-hot-card ac-hot-c3"
+                onclick="navigateTo('createArt')" aria-label="Langkah Berkarya"></button>
+        <button type="button" class="ac-hot ac-hot-card ac-hot-c4"
+                onclick="navigateTo('gallery')" aria-label="Galeri Karya"></button>
       </div>
     </section>
 
