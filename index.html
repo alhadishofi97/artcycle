@@ -204,8 +204,9 @@
       background: transparent;
       cursor: pointer;
       border-radius: 9999px;
+      overflow: hidden;              /* memotong ripple agar rapi di dalam tombol */
       -webkit-tap-highlight-color: transparent;
-      transition: background-color 180ms ease-out, box-shadow 180ms ease-out;
+      transition: background-color 180ms ease-out, box-shadow 180ms ease-out, transform 180ms ease-out;
     }
     .ac-hot:hover,
     .ac-hot:focus-visible {
@@ -213,7 +214,34 @@
       box-shadow: 0 0 0 3px rgba(247, 201, 72, 0.75), 0 0 26px rgba(247, 201, 72, 0.45);
       outline: none;
     }
-    .ac-hot:active { background-color: rgba(255, 255, 255, 0.26); }
+    /* Saat ditekan / disentuh: terasa "turun" sedikit, ring hijau lembut */
+    .ac-hot:active {
+      transform: scale(0.97);
+      background-color: rgba(255, 255, 255, 0.30);
+      box-shadow: 0 0 0 4px rgba(31, 107, 58, 0.35);
+      transition-duration: 90ms;
+    }
+
+    /* Ripple lembut dari titik klik (mouse & sentuhan) */
+    .ac-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.85), rgba(247, 201, 72, 0.35) 55%, transparent 72%);
+      transform: scale(0);
+      pointer-events: none;
+      animation: acRipple 620ms ease-out forwards;
+    }
+    @keyframes acRipple {
+      0%   { transform: scale(0); opacity: .9; }
+      100% { transform: scale(2.6); opacity: 0; }
+    }
+
+    /* Poster masuk sekali (fade + naik tipis), tidak berulang */
+    .ac-poster { animation: acPosterIn 500ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes acPosterIn {
+      0%   { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
 
     /* MULAI BERKREASI — diukur piksel-per-piksel dari poster 736x1600 */
     .ac-hot-start {
@@ -241,8 +269,103 @@
     .ac-hot-c3 { left: 50.82%; width: 21.19%; }
     .ac-hot-c4 { left: 73.37%; width: 21.33%; }
 
+    /* =====================================================================
+       KARTU MENU DASHBOARD — gaya cat air selaras poster landing
+       ===================================================================== */
+    .ac-menu-card {
+      position: relative;
+      overflow: hidden;
+      background-color: #FFFDF7;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(46, 139, 58, 0.07) 0%, transparent 38%),
+        radial-gradient(circle at 88% 86%, rgba(247, 201, 72, 0.10) 0%, transparent 40%);
+      border: 2px solid #E7E1CE;
+      border-radius: 1.4rem;
+      box-shadow: 0 10px 24px -14px rgba(31, 107, 58, 0.45);
+      transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out;
+    }
+    .ac-menu-card:hover {
+      transform: translateY(-3px);
+      border-color: #C9DCC0;
+      box-shadow: 0 18px 30px -16px rgba(31, 107, 58, 0.55), 0 6px 14px -10px rgba(242, 107, 33, 0.22);
+    }
+    .ac-menu-card:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+    .ac-menu-card:focus-visible {
+      outline: 3px solid rgba(31, 107, 58, 0.45);
+      outline-offset: 3px;
+    }
+
+    /* Label "MENU A" — warna kategori dari badgeColor tetap dipakai */
+    .ac-badge {
+      border: 1.5px solid currentColor;
+      border-radius: 9999px;
+    }
+    @supports (border-color: color-mix(in srgb, red 30%, transparent)) {
+      .ac-badge {
+        border-color: color-mix(in srgb, currentColor 32%, transparent);
+      }
+    }
+
+    /* Kotak ikon hijau muda */
+    .ac-menu-icon {
+      width: 3.5rem;
+      height: 3.5rem;
+      background: #E6F4E6;
+      border: 2px solid #CFE7CF;
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.875rem;
+      line-height: 1;
+      transition: transform 200ms ease-out;
+    }
+    .ac-menu-card:hover .ac-menu-icon { transform: scale(1.08); }
+
+    .ac-menu-title { color: #1F6B3A; }
+    .ac-menu-sub { color: #5C6B62; }
+
+    /* Baris bawah "Buka Aktivitas" */
+    .ac-menu-foot {
+      border-top: 1px solid #EDE7D5;
+      color: #1F6B3A;
+    }
+    .ac-menu-arrow { transition: transform 200ms ease-out; }
+    .ac-menu-card:hover .ac-menu-arrow { transform: translateX(1px); }
+
+    /* Badge status kunjungan */
+    .ac-pill { border-radius: 9999px; }
+    .ac-pill-new { background: #F1EFE4; color: #6B6B5C; border: 1px solid #E4E0D0; }
+    .ac-pill-done { background: #E6F4E6; color: #1F6B3A; border: 1px solid #CFE7CF; }
+
     @media (prefers-reduced-motion: reduce) {
       .ac-hot { transition: background-color 160ms ease-out; }
+      .ac-hot:active {
+        transform: none;
+        box-shadow: 0 0 0 3px rgba(31, 107, 58, 0.22);
+      }
+      .ac-ripple {
+        transform: none;
+        animation: acRippleFade 480ms ease-out forwards;
+      }
+      @keyframes acRippleFade {
+        0%   { opacity: .55; }
+        100% { opacity: 0; }
+      }
+      .ac-poster {
+        animation: acPosterInFade 400ms ease-out both;
+      }
+      @keyframes acPosterInFade {
+        0%   { opacity: 0; }
+        100% { opacity: 1; }
+      }
+      .ac-menu-card,
+      .ac-menu-card:hover,
+      .ac-menu-card:active { transform: none; transition: box-shadow 160ms ease-out, border-color 160ms ease-out; }
+      .ac-menu-card:hover .ac-menu-icon,
+      .ac-menu-card:hover .ac-menu-arrow { transform: none; }
     }
   </style>
 </head>
@@ -415,22 +538,28 @@
 
         <!-- Hotspot: MULAI BERKREASI (tombol hijau pada poster) -->
         <button type="button" class="ac-hot ac-hot-start"
+                onpointerdown="acRipple(event, this)"
                 onclick="navigateTo('dashboard')"
                 aria-label="Mulai Berkreasi"></button>
 
         <!-- Hotspot: TENTANG ARTCYCLE (tombol putih border kuning) -->
         <button type="button" class="ac-hot ac-hot-about"
+                onpointerdown="acRipple(event, this)"
                 onclick="openAboutModal()"
                 aria-label="Tentang ARTCYCLE"></button>
 
         <!-- Hotspot: empat kartu modul -->
         <button type="button" class="ac-hot ac-hot-card ac-hot-c1"
+                onpointerdown="acRipple(event, this)"
                 onclick="navigateTo('knowWaste')" aria-label="Kenali Sampah"></button>
         <button type="button" class="ac-hot ac-hot-card ac-hot-c2"
+                onpointerdown="acRipple(event, this)"
                 onclick="navigateTo('createArt')" aria-label="Ide Kreatif"></button>
         <button type="button" class="ac-hot ac-hot-card ac-hot-c3"
+                onpointerdown="acRipple(event, this)"
                 onclick="navigateTo('createArt')" aria-label="Langkah Berkarya"></button>
         <button type="button" class="ac-hot ac-hot-card ac-hot-c4"
+                onpointerdown="acRipple(event, this)"
                 onclick="navigateTo('gallery')" aria-label="Galeri Karya"></button>
       </div>
     </section>
@@ -1522,6 +1651,30 @@
     }
 
     /* ===================================================================
+       LANDING: RIPPLE LEMBUT SAAT HOTSPOT DIKLIK / DISENTUH
+       =================================================================== */
+    function acRipple(ev, btn) {
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 0.9;
+
+      // Klik programatik (tanpa koordinat) → ripple dari tengah tombol.
+      const hasPoint = ev && (ev.clientX || ev.clientY);
+      const x = hasPoint ? ev.clientX - rect.left : rect.width / 2;
+      const y = hasPoint ? ev.clientY - rect.top : rect.height / 2;
+
+      const span = document.createElement('span');
+      span.className = 'ac-ripple';
+      span.style.width = `${size}px`;
+      span.style.height = `${size}px`;
+      span.style.left = `${x - size / 2}px`;
+      span.style.top = `${y - size / 2}px`;
+      btn.appendChild(span);
+
+      window.setTimeout(() => span.remove(), 650);
+    }
+
+    /* ===================================================================
        3. DASHBOARD MENU & PROGRESS RENDERING
        =================================================================== */
     const MENU_ITEMS = [
@@ -1629,35 +1782,36 @@
           const isVisited = !!appState.visitedModules[item.key];
           return `
             <button
+              type="button"
               onclick="navigateTo('${item.key}')"
-              class="card-art ${item.borderHover} p-5 text-left flex flex-col justify-between group cursor-pointer btn-playful"
+              class="ac-menu-card p-5 text-left flex flex-col justify-between group cursor-pointer"
             >
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${item.badgeColor}">
+                  <span class="ac-badge text-xs font-extrabold px-2.5 py-1 ${item.badgeColor}">
                     MENU ${item.code}
                   </span>
-                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isVisited ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}">
+                  <span class="ac-pill ${isVisited ? 'ac-pill-done' : 'ac-pill-new'} text-xs font-bold px-2.5 py-0.5">
                     ${isVisited ? '✓ Dikunjungi' : 'Baru'}
                   </span>
                 </div>
                 <div class="flex items-center gap-3.5">
-                  <div class="w-14 h-14 rounded-2xl bg-creamArt flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition-transform">
+                  <div class="ac-menu-icon shrink-0">
                     ${item.icon}
                   </div>
                   <div>
-                    <h4 class="font-display text-lg font-bold text-slate-800 group-hover:text-emerald-700 transition-colors">
+                    <h4 class="font-display text-lg font-bold ac-menu-title">
                       ${item.title}
                     </h4>
-                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-snug">
+                    <p class="text-xs sm:text-sm mt-0.5 leading-snug ac-menu-sub">
                       ${item.subtitle}
                     </p>
                   </div>
                 </div>
               </div>
-              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-emerald-700">
+              <div class="ac-menu-foot mt-4 pt-3 flex items-center justify-between text-xs font-extrabold">
                 <span>Buka Aktivitas</span>
-                <span class="group-hover:translate-x-1 transition-transform">→</span>
+                <span class="ac-menu-arrow">→</span>
               </div>
             </button>
           `;
