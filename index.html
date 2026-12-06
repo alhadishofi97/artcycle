@@ -2151,7 +2151,14 @@
 
     function renderGalleryTabs() {
       const wrap = document.getElementById('gallery-tabs');
-      wrap.innerHTML = GALLERY_CATS.map(cat => {
+      // Hanya kategori yang benar-benar punya item ber-video yang ditampilkan.
+      // Kalau kategori aktif jadi kosong, kembalikan ke SEMUA.
+      const catsWithVideo = GALLERY_CATS.filter(cat =>
+        cat === 'SEMUA' || GALLERY_ITEMS.some(i => i.video && i.cat === cat)
+      );
+      if (!catsWithVideo.includes(activeGalleryCat)) activeGalleryCat = 'SEMUA';
+
+      wrap.innerHTML = catsWithVideo.map(cat => {
         const active = activeGalleryCat === cat;
         return `
           <button
@@ -2172,9 +2179,12 @@
 
     function renderGalleryGrid() {
       const grid = document.getElementById('gallery-grid');
+      // Hanya item yang punya video yang ditampilkan (permintaan user):
+      // 9 item tanpa video disembunyikan dari galeri.
+      const withVideo = GALLERY_ITEMS.filter(item => !!item.video);
       const filtered = activeGalleryCat === 'SEMUA'
-        ? GALLERY_ITEMS
-        : GALLERY_ITEMS.filter(item => item.cat === activeGalleryCat);
+        ? withVideo
+        : withVideo.filter(item => item.cat === activeGalleryCat);
 
       grid.innerHTML = filtered.map(item => `
         <div
