@@ -264,29 +264,33 @@
       z-index: 3;
       -webkit-tap-highlight-color: transparent;
       transition: background-color 180ms ease-out, box-shadow 180ms ease-out, transform 180ms ease-out;
+      /* tidak ada border/outline default yang bisa melebar keluar */
+      box-shadow: none;
     }
+    .ac-hot-card { border-radius: 0.75rem; }
     .ac-hot:hover,
     .ac-hot:focus-visible {
-      background-color: rgba(255, 255, 255, 0.26);
+      /* Ring dibuat DI DALAM batas tombol (inset) supaya tidak melebar keluar
+         dan tetap presisi mengikuti bentuk tombol yang tercetak di poster. */
+      background-color: rgba(255, 255, 255, 0.18);
       box-shadow:
-        0 0 0 3px rgba(31, 107, 58, 0.85),
-        0 0 0 6px rgba(247, 201, 72, 0.55),
-        0 10px 26px -8px rgba(31, 107, 58, 0.5);
+        inset 0 0 0 2px rgba(255, 255, 255, 0.9),
+        inset 0 0 18px rgba(247, 201, 72, 0.55);
       outline: none;
     }
     .ac-hot:active {
-      transform: scale(0.97);
-      background-color: rgba(247, 201, 72, 0.34);
+      transform: scale(0.985);
+      background-color: rgba(247, 201, 72, 0.30);
       box-shadow:
-        0 0 0 3px rgba(31, 107, 58, 0.95),
-        0 0 22px rgba(247, 201, 72, 0.6);
+        inset 0 0 0 2px rgba(31, 107, 58, 0.85),
+        inset 0 0 22px rgba(247, 201, 72, 0.65);
       transition-duration: 90ms;
     }
 
     /* ---- Koordinat hotspot ---- */
     /* Set A: PORTRAIT (poster 736x1600) */
     .ac-hot-start  { left: 16.03%; top: 79.62%; width: 67.67%; height: 4.88%; }
-    .ac-hot-about  { left: 16.85%; top: 86.10%; width: 66.17%; height: 5.69%; border-radius: 0.6rem; }
+    .ac-hot-about  { left: 16.85%; top: 86.10%; width: 66.17%; height: 5.69%; }
     .ac-hot-card   { top: 64.55%; height: 12.70%; border-radius: 0.75rem; }
     .ac-hot-c1 { left: 5.43%;  width: 21.47%; }
     .ac-hot-c2 { left: 28.12%; width: 21.34%; }
@@ -295,8 +299,8 @@
 
     /* Set B: LANDSCAPE (gambar gabungan 2960x1609) */
     @media (min-aspect-ratio: 1/1) {
-      .ac-hot-start { left: 58.244%; top: 58.803%; width: 33.650%; height: 9.597%; }
-      .ac-hot-about { left: 58.652%; top: 71.546%; width: 32.904%; height: 11.190%; }
+      .ac-hot-start { left: 57.92%; top: 59.46%; width: 34.36%; height: 9.74%; }
+      .ac-hot-about { left: 58.13%; top: 73.92%; width: 33.98%; height: 7.66%; }
       .ac-hot-card  { top: 29.167%; height: 24.975%; }
       .ac-hot-c1 { left: 52.973%; width: 10.676%; }
       .ac-hot-c2 { left: 64.256%; width: 10.612%; }
@@ -2903,8 +2907,8 @@
           ['.ac-hot-c2',    64.256, 29.167, 10.612, 24.975],
           ['.ac-hot-c3',    75.544, 29.167, 10.537, 24.975],
           ['.ac-hot-c4',    86.758, 29.167, 10.607, 24.975],
-          ['.ac-hot-start', 58.244, 58.803, 33.650,  9.597],
-          ['.ac-hot-about', 58.652, 71.546, 32.904, 11.190]
+          ['.ac-hot-start', 57.92, 59.46, 34.36, 9.74],
+          ['.ac-hot-about', 58.13, 73.92, 33.98, 7.66]
         ]
       },
       portrait: {
